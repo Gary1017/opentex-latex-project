@@ -1,0 +1,76 @@
+% Imported from Chapter-1-Introduction.md; SHA-256 89b1847ae642abd13b5d5c06d4714d09627e897e143ae39708ced0234bfbe792
+
+\chapter{Introduction}
+
+\label{ch:introduction}
+\section{Background}
+Artificial Intelligence (AI) has been widely applied to the software engineering lifecycle, including code production, code review, testing, and maintenance. Stack Overflow is one of the largest and most influential Q\&A platforms for software developers. Its recent yearly developer survey reports that 83\% of respondents use AI tools and 73\% of respondents use them daily \citep{stackoverflow2026}. In the 2025 survey, daily active AI users account for only 51\% of respondents \citep{stackoverflow2025}. AI technology fundamentally boosts efficiency and reshapes the workflow. GitHub is the world's biggest coding platform for team cooperation, having more than 225 million registered developers worldwide. It reports that developers pushed code changes to GitHub 17.9 billion times in 2026, more than the previous two years combined \citep{github2026octoverse}. This is due to the advancement of coding agents. The projects utilizing AI coding agents commit code changes 8 times faster according to the report. 
+
+The AI is reshaping the software engineering lifecycle fundamentally \citep{db5, raja2025aidlc, stackoverflow2026}. It brings the era of Artificial Intelligence for Software Engineering (AI4SE). It refers to a paradigm of development that applies AI methods to assist or automate software engineering activities and processes across the software lifecycle, including requirements engineering, design, coding, testing, maintenance, operations, and engineering management \citep{hou2024llm4se, koohestani2026benchmarks, schieferdecker2026ai4se}. This idea originated from \cite{sammet1971challenge} and \cite{barstow1987aise} and has evolved with technological advancements. The breakthroughs in Large Language Models (LLMs) for coding scenarios bring AI4SE to the center of the stage.  It is worth mentioning that generating code only accounts for a part of AI4SE. The coding capability moves fast and captures most of the attention, while other lagging parts constitute bottlenecks.
+
+For example, \cite{faros2026} monitors two years of data from 22,000 developers and 4,000 teams across its platforms. Faros AI is an enterprise Software Engineering Intelligence (SEI) platform that unifies fragmented development data to quantify the benefits of AI adoption. Though AI accelerates development speed, development quality has deteriorated. Bugs per developer have increased by 54\%, and the probability of incidents has tripled. Faros concludes that the problems rooted in AI flood the quality control system built around human-paced coding. 
+
+AI also empowers the efficiency of management activities in software engineering. Project managers can access AI via commonly used project management platforms like Jira and Microsoft Project. Jira AI can automatically break down Product Requirement Documents (PRDs) into a series of epics, user stories, and subtasks with corresponding acceptance criteria. Managers significantly speed up their work just like the engineers. \cite{atlassian2025devex} reports that 68\% of Jira users agree that built-in AI tools save 10+ hours a week. However, higher task-level efficiency fails to lead to effective outcomes. \cite{atlassian2025devex} finds that 50\% of Jira users waste 10+ hours because of organizational inefficiency, eating up the time saved from higher task-level efficiency gains. \cite{he2026aireview} mentions that the existing management mechanism is built on the hypothesis that the implementation is slow and expensive, which is incompatible to the nature of AI4SE, where Agentic AI makes implementation quick and cheap. The latest annual report from Microsoft 365 argues that organizational factors are becoming the bottlenecks \citep{microsoft2026wti}. Google Cloud points out that successful AI adoption should be treated as a system problem\citep{dora2025}. 
+
+Software Engineering is a socio-technical system involving a social subsystem and a technical subsystem (\citealp[p.~9-2]{swebok2026}; \citealp{db60}). The social subsystem encompasses the human and organizational elements, covering team structures, communication channels, shared culture, and leadership dynamics. The technical subsystem comprises the artifacts, tools, and engineering infrastructure required to build and deliver software. Social-technical theory emphasizes that these two subsystems should be optimized jointly and be compatible with each other \citep[p.~784]{cherns1976principles}. The social subsystem is lagged behind the technical system and mimatches the technical system, which is the root cause of the problems in AI4SE. 
+
+
+\section{Problem and Motivation}
+
+Scrum helps teams develop products when requirements and solutions are uncertain. A self-managing, cross-functional Scrum Team works towards a Product Goal through fixed-length Sprints. Within each Sprint, the team can revise its plan as it learns, while the Sprint Goal gives it a shared focus. This cycle gives the team regular opportunities to review its progress and adapt \citep{schwaber_sutherland2020}.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.82\textheight,keepaspectratio]{assets/literature-review/scrum-framework-reference.png}
+  \caption[Scrum in a software engineering project]{Scrum in a software engineering project. Synthesis based on \citealp{schwaber_sutherland2020,swebok2026,pmbok6errata}.}
+  \label{fig:scrum-framework-reference}
+\end{figure}
+
+AI4SE changes the conditions under which these arrangements operate. When agents can generate and test several candidate solutions quickly, the team may spend more time interpreting the results, checking their quality, or finding someone with the authority to act on them. An enterprise study found that code review load per reviewer doubled as pull-request throughput increased following AI adoption \citep{he2026aireview}. This illustrates how increasing implementation capacity can move the bottleneck elsewhere in the project.
+
+Two features of Scrum are especially relevant to this problem. First, protecting the Sprint Goal maintains focus, but it can carry a cost when new evidence points to a more valuable direction that would put the current goal at risk. Second, team self-management gives people freedom to organise work within the Scrum Team. An AI-enabled project may also need to move expertise, review capacity, or responsibility across teams as a problem develops. The study examines when these features create friction and how far existing Scrum practices can address it.
+
+The motivation for this research is to redesign the social subsystem of software engineering so that projects can make better use of AI4SE. When agents take on some execution tasks, people can be organised around problems and outcomes across technical specialities. Doing this well requires a clear reason for pursuing the problem, ownership backed by decision authority, and enough capacity to judge and verify the work. It also requires protecting the knowledge, tools, and maintenance capacity that future delivery depends on.
+
+\section{Research Gap}
+
+Scrum already provides ways to inspect progress and adapt work. A broader design question concerns how an AI-enabled project should organise the people, responsibilities, and capabilities that make adaptation possible. This dissertation examines how project management can connect decisions about value, team arrangement, and ongoing delivery capacity. The literature review will establish how far existing approaches address these questions together and where further design guidance is needed.
+
+\section{Aim and Objectives}
+
+This dissertation aims to derive and evaluate a design for the social subsystem of software engineering projects that use AI agents. It starts from the changes AI introduces to engineering work and develops project management arrangements from five foundations. Value defines the purpose of the work. Talent and ownership guide how people are organised and empowered. Adaptability and sustainability guide how projects respond to evidence and preserve their ability to deliver.
+
+The study has three objectives.
+
+\begin{enumerate}
+  \item Examine where Scrum's arrangements fit AI-enabled engineering work and where they create difficulties for project teams.
+  \item Derive a project management framework that connects intended value, the organisation of people and AI capabilities, and the ongoing management of delivery.
+  \item Evaluate and refine the proposed framework through a questionnaire, semi-structured interviews, and case studies.
+\end{enumerate}
+
+\section{Research Questions}
+
+\textbf{Main research question.} How should the social subsystem of software engineering projects be redesigned so that the capabilities of AI4SE translate into sustained value creation?
+
+Four supporting questions address different parts of this design.
+
+\begin{enumerate}
+  \item[\textbf{RQ1}] \textbf{Value.} How should software projects define intended benefits, use them to choose work, and judge whether those benefits have been achieved?
+  \item[\textbf{RQ2}] \textbf{Talent, ownership, and team arrangement.} How should projects match human expertise and AI capabilities to problems, form teams, and assign ownership and decision authority?
+  \item[\textbf{RQ3}] \textbf{Adaptability.} What should projects monitor, and how should they use the evidence to decide when to adjust priorities, plans, tools, or team arrangements?
+  \item[\textbf{RQ4}] \textbf{Sustainability.} How should projects maintain their software, engineering tools, shared knowledge, and people's skills while meeting current delivery needs?
+\end{enumerate}
+
+\section{Scope and Intended Contribution}
+
+The study focuses on projects that delegate some engineering work to AI agents while people remain accountable for project decisions and outcomes. This includes teams developing conventional software and teams developing AI products. The framework addresses project management at the team and product levels, including decisions that affect several teams or require wider organisational authority.
+
+The proposed answer is \emph{VASTO}, which stands for Value, Adaptability, Sustainability, Talent, and Ownership. It connects three areas of project management. The value system links work to the benefit it is intended to produce. The organisation model assigns responsibility for problems and brings together the people and agents needed to solve them. Adaptive management uses feedback to guide decisions about work, shared capabilities, and the organisation itself. Together, these areas provide a basis for deciding what to monitor, who should act on the evidence, and how to check whether the action helped.
+
+The intended contribution is a first-principles explanation of how these arrangements fit together, supported by a framework that practitioners can use and evaluate. The empirical work will examine where the design is useful, what it requires from teams, and what needs to be revised.
+
+\section{Organisation of the Dissertation}
+
+Chapter~\ref{ch:literature-review} reviews prior work on software project management and the use of AI in software engineering. Chapter~\ref{ch:methodology} explains the design science approach and how evidence is collected and analysed. Chapter~\ref{ch:findings} presents the empirical findings and discusses their implications for the design. Chapter~\ref{ch:framework-evaluation} presents VASTO and its evaluation and refinement. Chapter~\ref{ch:conclusion} answers the research questions and discusses the study's contribution and limitations.
+
+

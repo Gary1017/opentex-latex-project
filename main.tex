@@ -1,0 +1,53 @@
+% Adapted from jackieyyang/ntu-dissertation-template (MIT); see PROVENANCE.md.
+% Compile with XeLaTeX + BibTeX, or Tectonic. Overleaf: select XeLaTeX.
+\documentclass[12pt,a4paper,oneside]{report}
+\input{metadata}
+\input{mae-format}
+\begin{document}
+\onehalfspacing
+\hypersetup{pageanchor=false}
+\pagenumbering{gobble}
+\input{c-front-matter/title-page}
+\ifcontinuouspagination
+  \pagenumbering{arabic}
+  \hypersetup{pageanchor=true}
+\fi
+\input{c-front-matter/originality}
+\input{c-front-matter/supervisor-declaration}
+\input{c-front-matter/authorship}
+\clearpage
+\ifcontinuouspagination\else
+  \pagenumbering{roman}
+  \hypersetup{pageanchor=true}
+\fi
+\input{c-front-matter/abstract}
+\input{c-front-matter/acknowledgement}
+\clearpage
+\tableofcontents
+\ifincludeabbreviations\input{c-front-matter/acronyms}\fi
+\ifincludesymbols\input{c-front-matter/symbols}\fi
+\ifincludefigures
+  \clearpage\phantomsection\addcontentsline{toc}{chapter}{List of Figures}
+  \listoffigures
+\fi
+\ifincludetables
+  \clearpage\phantomsection\addcontentsline{toc}{chapter}{List of Tables}
+  \listoftables
+\fi
+\clearpage
+\ifcontinuouspagination\else\pagenumbering{arabic}\fi
+\input{chapter-1/chapter-1}
+\input{chapter-2/chapter-2}
+\input{chapter-3/chapter-3}
+\input{chapter-4/chapter-4}
+\input{chapter-5/chapter-5}
+\input{chapter-6/chapter-6}
+\clearpage
+\phantomsection\addcontentsline{toc}{chapter}{References}
+\bibliographystyle{apacite}
+\bibliography{c-back-matter/references}
+\appendix
+\addtocontents{toc}{\protect\renewcommand{\protect\cftchappresnum}{Appendix\space}}
+\input{c-back-matter/appendix-a}
+\input{c-back-matter/appendix-b}
+\end{document}
