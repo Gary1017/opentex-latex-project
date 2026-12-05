@@ -15,7 +15,7 @@ AI also empowers the efficiency of management activities in software engineering
 Software Engineering is a socio-technical system involving a social subsystem and a technical subsystem (\citealp[p.~9-2]{swebok2026}; \citealp{db60}). The social subsystem encompasses the human and organizational elements, covering team structures, communication channels, shared culture, and leadership dynamics. The technical subsystem comprises the artifacts, tools, and engineering infrastructure required to build and deliver software. Social-technical theory emphasizes that these two subsystems should be jointly optimized and compatible \citep[p.~784]{cherns1976principles}. The social subsystem lags behind the technical system and falls out of sync with it, which is the root cause of problems in AI4SE. 
 
 
-\section{Problem and Motivation}
+\section{Problem Statement}
 
 Scrum is the most commonly used software engineering framework in the industry \citep{digitalai_17th_2024}. It is developed within the Agile principles. The Scrum Team consists of one Scrum Master, one Product Owner, and Developers. The team achieves development goals through multiple rounds of iterations. A sprint is the unit of iteration. Each sprint takes a fixed length, typically a month. The team discusses the sprint backlog jointly and aligns progress in the daily scrum meeting. The sprint backlog is an artifact that records the goal and delivery plan. The team holds a review and a retrospective at the end of the sprint. 
 
@@ -67,46 +67,27 @@ Scrum assumes coding capability is scarce and expensive, and builds a system of 
     \end{tabularx}
 \end{table}
 
-Scrum insufficiently serves the needs of AI4SE because its focus is not central to a software engineering project's success. This dissertation is motivated by this misalignment and aims to develop an AI-native management framework focused on verification and validation. 
+Scrum insufficiently serves AI4SE because it focuses on implementation, but in the AI era, the bottleneck shifts to verification and validation. Change management should integrate most of the project management domain to make comprehensive decisions \citep{pmi8_overview2025}. Managing change reveals hidden conflicts and obstacles within the project \citep{dvir_plans_2004}. It clearly illustrates Scrum's misalignment problem. Scrum has a rigorous process for assessing impacts and planning implementation before action. \cite{pmi_faq2021} sets up a Change Control Board (CCB) to assess and make decisions. This process is logical when the assessment cost is much lower than implementation costs. This premise no longer holds in the AI era. Because agents automate implementation, it is more efficient to implement change first and assess the outcome. Google's technical reports criticize the traditional change management process as ineffective \citep{dora2025}. OpenAI demonstrates that agents can open a separate code branch to implement and test the change, then send the comparison report to a human for a decision \citep{lopopolo_harness_2026}. The owner can compare the codebase before and after the change request. Assessing before implementation is a waste. 
+
+The problem is that AI advancements break the premise of existing software engineering project management frameworks. Other frameworks, like waterfall or extreme programming, are also built on the hypothesis that implementation is expensive. This dissertation argues that this is the essential reason why the social subsystem fails to align with the technical subsystem, locking the tremendous benefits of AI4SE. Motivated by this problem, the author aims to build an AI-native framework to realize the expected benefits of AI4SE. 
 
 \section{Research Gap}
 
-Scrum already provides ways to inspect progress and adapt work. A broader design question concerns how an AI-enabled project should organize the people, responsibilities, and capabilities that enable adaptation. This dissertation examines how project management can connect decisions about value, team arrangement, and ongoing delivery capacity. The literature review will establish how far existing approaches address these questions together and where further design guidance is needed.
+
 
 \section{Aim and Objectives}
 
-This dissertation aims to derive and evaluate a design for the social subsystem of software engineering projects that use AI agents. It starts from the changes AI introduces to engineering work and develops project management arrangements from five foundations. Value defines the purpose of the work. Talent and ownership guide how people are organised and empowered. Adaptability and sustainability guide how projects respond to evidence and preserve their ability to deliver.
 
-The study has three objectives.
-
-\begin{enumerate}
-  \item Examine where Scrum's arrangements fit AI-enabled engineering work and where they create difficulties for project teams.
-  \item Derive a project management framework that connects intended value, the organisation of people and AI capabilities, and the ongoing management of delivery.
-  \item Evaluate and refine the proposed framework through a questionnaire, semi-structured interviews, and case studies.
-\end{enumerate}
 
 \section{Research Questions}
 
-\textbf{Main research question.} How should the social subsystem of software engineering projects be redesigned so that the capabilities of AI4SE translate into sustained value creation?
 
-Four supporting questions address different parts of this design.
-
-\begin{enumerate}
-  \item[\textbf{RQ1}] \textbf{Value.} How should software projects define intended benefits, use them to choose work, and judge whether those benefits have been achieved?
-  \item[\textbf{RQ2}] \textbf{Talent, ownership, and team arrangement.} How should projects match human expertise and AI capabilities to problems, form teams, and assign ownership and decision authority?
-  \item[\textbf{RQ3}] \textbf{Adaptability.} What should projects monitor, and how should they use the evidence to decide when to adjust priorities, plans, tools, or team arrangements?
-  \item[\textbf{RQ4}] \textbf{Sustainability.} How should projects maintain their software, engineering tools, shared knowledge, and people's skills while meeting current delivery needs?
-\end{enumerate}
 
 \section{Scope and Intended Contribution}
 
-The study focuses on projects that delegate some engineering work to AI agents while people remain accountable for project decisions and outcomes. This includes teams developing conventional software and teams developing AI products. The framework addresses project management at the team and product levels, including decisions that affect several teams or require wider organisational authority.
 
-The proposed answer is \emph{VASTO}, which stands for Value, Adaptability, Sustainability, Talent, and Ownership. It connects three areas of project management. The value system links work to the benefit it is intended to produce. The organisation model assigns responsibility for problems and brings together the people and agents needed to solve them. Adaptive management uses feedback to guide decisions about work, shared capabilities, and the organisation itself. Together, these areas provide a basis for deciding what to monitor, who should act on the evidence, and how to check whether the action helped.
 
-The intended contribution is a first-principles explanation of how these arrangements fit together, supported by a framework that practitioners can use and evaluate. The empirical work will examine where the design is useful, what it requires from teams, and what needs to be revised.
-
-\section{Organisation of the Dissertation}
+\ section {Organization of the Dissertation}
 
 Chapter~\ref{ch:literature-review} reviews prior work on software project management and the use of AI in software engineering. Chapter~\ref{ch:methodology} explains the design science approach and how evidence is collected and analysed. Chapter~\ref{ch:findings} presents the empirical findings and discusses their implications for the design. Chapter~\ref{ch:framework-evaluation} presents VASTO and its evaluation and refinement. Chapter~\ref{ch:conclusion} answers the research questions and discusses the study's contribution and limitations.
 
