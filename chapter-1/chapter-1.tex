@@ -1,102 +1,62 @@
-% Imported from Chapter-1-Introduction.md; SHA-256 89b1847ae642abd13b5d5c06d4714d09627e897e143ae39708ced0234bfbe792
-
 \chapter{Introduction}
-
 \label{ch:introduction}
+
 \section{Background}
-Artificial Intelligence (AI) has been widely applied to the software engineering lifecycle, including code production, code review, testing, and maintenance. Stack Overflow is one of the largest and most influential Q\&A platforms for software developers. Its recent annual developer survey reports that 83\% of respondents use AI tools and 73\% use them daily \citep{stackoverflow2026}. In the 2025 survey, daily active AI users account for only 51\% of respondents \citep{stackoverflow2025}. AI technology fundamentally boosts efficiency and reshapes the workflow. GitHub is the world's largest coding platform for team collaboration, with more than 225 million registered developers worldwide. It reports that developers pushed code changes to GitHub 17.9 billion times in 2026, more than the previous two years combined \citep{github2026octoverse}. This is due to advances in coding agents. According to the report, projects using AI coding agents commit code changes 8 times faster. 
 
-AI is reshaping the software engineering lifecycle fundamentally \citep{db5, raja2025aidlc, stackoverflow2026}. It brings the era of Artificial Intelligence for Software Engineering (AI4SE). It refers to a development paradigm that applies AI methods to assist or automate software engineering activities and processes across the software lifecycle, including requirements engineering, design, coding, testing, maintenance, operations, and engineering management \citep{hou2024llm4se, koohestani2026benchmarks, schieferdecker2026ai4se}. This idea originated from \cite{sammet1971challenge} and \cite{barstow1987aise} and has evolved with technological advancements. Breakthroughs in Large Language Models (LLMs) for coding scenarios have brought AI4SE to the center stage.  It is worth noting that code generation is only one part of AI4SE. Coding capability is advancing quickly and captures most of the attention, while other lagging parts create bottlenecks.
+Artificial intelligence (AI) is changing how software teams design, implement, test, and maintain software. In the 2026 Stack Overflow Developer Survey, 83\% of respondents to the \href{https://survey.stackoverflow.co/2026/ai/data}{AI usage question} reported using at least one AI tool at work \citep{stackoverflow2026}. Coding agents extend this use beyond code completion. Within a configured engineering environment, an agent can inspect a codebase, implement a proposed change, run checks, and return a candidate for review \citep{lopopolo_harness_2026}. This capability can reduce the effort required to explore some changes and give teams concrete evidence earlier in the decision process.
 
-For example, \cite{faros2026} monitors two years of data from 22,000 developers and 4,000 teams across its platforms. Faros AI is an enterprise Software Engineering Intelligence (SEI) platform that unifies fragmented development data to quantify the benefits of AI adoption. Though AI accelerates development speed, development quality has deteriorated. Bugs per developer have increased by 54\%, and the probability of incidents has tripled. Faros concludes that the problems rooted in AI flood the quality control system built around human-paced coding. 
+Faster implementation can create pressure elsewhere in the project. In its 2026 industry report, Faros AI compared periods of lower and higher AI adoption across organizations on its platform. In the higher-adoption periods, bugs per developer were 54\% higher and production incidents per pull request more than tripled \citep{faros2026}. These observational findings illustrate why implementation activity alone is an incomplete measure of delivery performance. A team may be able to produce more candidate changes while still facing limited capacity to review them, resolve dependencies, or establish their value to stakeholders.
 
-AI also empowers the efficiency of management activities in software engineering. Project managers can access AI via commonly used project management platforms like Jira and Microsoft Project. Jira AI can automatically break down Product Requirement Documents (PRDs) into epics, user stories, and subtasks with corresponding acceptance criteria. Managers can speed up their work just as much as engineers. \cite{atlassian2025devex} reports that 68\% of Jira users agree that built-in AI tools save 10+ hours a week. However, higher task-level efficiency does not translate into effective outcomes. \cite{atlassian2025devex} finds that 50\% of Jira users waste 10+ hours because of organizational inefficiency, eating up the time saved from higher task-level efficiency gains. \cite{he2026aireview} mentions that the existing management mechanism is built on the hypothesis that the implementation is slow and expensive, which is incompatible to the nature of AI4SE, where Agentic AI makes implementation quick and cheap. The latest annual report from Microsoft 365 argues that organizational factors are becoming the bottlenecks \citep{microsoft2026wti}. Google Cloud points out that successful AI adoption should be treated as a system problem \citep {dora2025}. 
-
-Software Engineering is a socio-technical system involving a social subsystem and a technical subsystem (\citealp[p.~9-2]{swebok2026}; \citealp{db60}). The social subsystem encompasses the human and organizational elements, covering team structures, communication channels, shared culture, and leadership dynamics. The technical subsystem comprises the artifacts, tools, and engineering infrastructure required to build and deliver software. Social-technical theory emphasizes that these two subsystems should be jointly optimized and compatible \citep[p.~784]{cherns1976principles}. The social subsystem lags behind the technical system and falls out of sync with it, which is the root cause of problems in AI4SE. 
-
+This dissertation treats software engineering as a sociotechnical system in which tools, work practices, and human responsibilities interact \citep{cherns1976principles,huzooree_socioorganizational_2026}. When agents change what a team can implement or test, the associated management practices may also need to change. This dissertation uses \emph{AI-native} to describe a management design that explicitly accounts for agent capabilities and limits when defining what evidence to collect, which work can be delegated, and who has authority to act on the results.
 
 \section{Problem Statement}
 
-Scrum is the most commonly used software engineering framework in the industry \citep{digitalai_17th_2024}. It is developed within the Agile principles. The Scrum Team consists of one Scrum Master, one Product Owner, and Developers. The team achieves development goals through multiple rounds of iterations. A sprint is the unit of iteration. Each sprint takes a fixed length, typically a month. The team discusses the sprint backlog jointly and aligns progress in the daily scrum meeting. The sprint backlog is an artifact that records the goal and delivery plan. The team holds a review and a retrospective at the end of the sprint. 
+Consider a team that discovers users frequently abandon complex searches. A coding agent creates a candidate change that improves search accuracy in a test environment, but the candidate also increases response time and requires a change to a component owned by another team. The prototype gives the team better information about the trade-off. The project still needs a decision about whether the expected improvement justifies the latency and coordination costs, who can authorize the change, and how its effects will be checked if it is released. This hypothetical situation illustrates the type of change decision examined in this dissertation.
 
-Scrum assumes coding capability is scarce and expensive, and builds a system of machinery to protect it \citep{yeret2026agilebottleneck}. This economic premise no longer holds in the AI era. The bottleneck moves to verification and validation. Verification means ensuring the generated code is correct. Validation means ensuring the built software delivers value to stakeholders successfully. The Faros example mentioned above demonstrates the weakness of the existing project management framework in verification. The existing management activities mostly focus on implementation. Table \ref{tab:sprint_metrics} shows the commonly used Scrum monitoring metrics. These five metrics focus on managing the work items, which is implementation-centric management, with little emphasis on validation. This is why AI improves the efficiency of management activities but does not boost effectiveness.
+Three project management functions connect the initial signal to the eventual outcome. \textbf{Monitoring} makes the state of the project visible by comparing observations with agreed objectives and constraints. In the example, this includes search outcomes, response times, and the impact on another team. \textbf{Decision-making} uses that evidence to select an authorized response, such as revising the candidate, seeking further evidence, deferring it, or escalating it. \textbf{Control} puts the decision into effect and checks the result. If the team adopts the change, technical verification checks whether it meets engineering requirements, stakeholder validation checks whether it addresses the intended need, and follow-up monitoring tracks whether the expected benefit materializes.
 
-\begin{table}[htbp]
-    \centering
-    \caption{Sprint Metrics and Their Decision-Making Purposes}
-    \label{tab:sprint_metrics}
-    \renewcommand{\arraystretch}{1.4}
-    \begin{tabularx}{\linewidth}{
-        @{}
-        >{\hsize=0.75\hsize\linewidth=\hsize\bfseries}Y
-        >{\hsize=1.125\hsize\linewidth=\hsize}Y
-        >{\hsize=1.125\hsize\linewidth=\hsize}Y
-        @{}
-    }
-        \toprule
-        \textbf{Metric or chart} &
-        \textbf{What it shows} &
-        \textbf{What it helps you decide} \\
-        \midrule
+Existing Agile practices already provide ways to inspect and adapt. Scrum's Sprint Review, for example, allows the team and stakeholders to inspect outcomes and agree on what to do next \citep{schwaber_sutherland2020}. Common flow measures such as cycle time, work in progress, and throughput are useful for detecting delays and queues. A decision about the search change also requires evidence about value, risk, and dependencies, together with a clear allocation of authority.
 
-        Sprint burndown &
-        Estimated work remaining over the Sprint &
-        Whether to adapt the plan before the Sprint ends \\
-
-        Burnup &
-        Completed work and total scope on separate lines &
-        Whether progress changed because work finished
-        or because scope changed \\
-
-        Velocity &
-        Estimated work completed per Sprint,
-        often in story points &
-        How much work the same team might take on next Sprint \\
-
-        Work in progress and work item age &
-        How many items are open and how long each
-        has been in progress &
-        Which items are stuck and need attention \\
-
-        Cycle time and throughput &
-        Elapsed time from start to finish,
-        and items completed per period &
-        Where work slows down and how reliably it flows \\
-
-        \bottomrule
-    \end{tabularx}
-\end{table}
-
-Scrum insufficiently serves AI4SE because it focuses on implementation, but in the AI era, the bottleneck shifts to verification and validation. Change management should integrate most of the project management domain to make comprehensive decisions \citep{pmi8_overview2025}. Managing change reveals hidden conflicts and obstacles within the project \citep{dvir_plans_2004}. It clearly illustrates Scrum's misalignment problem. Scrum has a rigorous process for assessing impacts and planning implementation before action. \cite{pmi_faq2021} sets up a Change Control Board (CCB) to assess and make decisions. This process is logical when the assessment cost is much lower than implementation costs. This premise no longer holds in the AI era. Because agents automate implementation, it is more efficient to implement change first and assess the outcome. Google's technical reports criticize the traditional change management process as ineffective \citep{dora2025}. OpenAI demonstrates that agents can open a separate code branch to implement and test the change, then send the comparison report to a human for a decision \citep{lopopolo_harness_2026}. The owner can compare the codebase before and after the change request. Assessing before implementation is a waste. 
-
-The problem is that AI advancements break the premise of existing software engineering project management frameworks. Other frameworks, like waterfall or extreme programming, also assume implementation is expensive. This dissertation argues that this is the essential reason why the social subsystem fails to align with the technical subsystem, locking the tremendous benefits of AI4SE. Motivated by this problem, the author aims to build an AI-native framework to realize the expected benefits of AI4SE. 
+The practical problem is how to connect these functions when a candidate can be produced faster than the team can assess or absorb it. For some low-risk, reversible changes, a team can authorize an isolated experiment and use the results to inform a later adoption decision. Other changes require escalation before experimentation because they exceed delegated authority or affect shared systems, sensitive data, or project commitments. A project management framework must therefore distinguish \textbf{permission to experiment} from \textbf{authorization to adopt a change} and make the evidence and accountability for each decision explicit.\footnote{VASTO White Paper v0.4, \href{https://vasto-framework.garyjia87.chatgpt.site/chapters/bounded-autonomy.html}{Bounded Autonomy: Recursive Delegation and Escalation}.}
 
 \section{Research Gap}
-AI-native software project management is a nascent and interdisciplinary research domain at the intersection of software engineering and project management. Although each discipline has an extensive body of literature, their intersection remains largely underexplored. Most existing AI4SE research in project management focuses on proposing improved mechanisms rather than frameworks. The existing framework-level research is mostly conducted by industry experts. The first stream comes from frontier tech companies, such as AWS \citep{raja2025aidlc}, Atlassian \citep{atlassian_ai_sdlc_2026}, OpenAI \citep{lopopolo_harness_2026}, and Anthropic \citep{claxton_ai_native_sdlc_2026}. Another stream comes from consulting firms, such as PwC \citep{pwc_agentic_pdlc_2026} and McKinsey \citep{relyea_agentic_pdlc_2026}. Except for the AWS AI-DLC framework, other work addresses only part of the system.  It recognizes the existing framework's limitation and proposes a fundamental redesign of the software development lifecycle in response to AI advancement. 
 
-Figure~\ref{fig:ai-dlc} illustrates the phases, roles, and artifacts of AI-DLC.
+Research on generative AI in IT project management documents applications such as task decomposition, progress reporting, and risk analysis. \citet{anghel_generative_2026} describe a fragmented evidence base, with many studies addressing particular tasks or stages. \citet{huzooree_socioorganizational_2026} explains why effective adoption requires alignment across organizational governance, project processes, and team practices. Industry approaches such as the AI-Driven Development Life Cycle also show how software development workflows can be designed around collaboration between people and AI \citep{raja2025aidlc}.
 
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\linewidth,height=0.58\textheight,keepaspectratio]{assets/literature-review/ai-dlc.png}
-\caption{AI-DLC phases, roles and artefacts \citep{raja2025aidlc}.}
-\label{fig:ai-dlc}
-\end{figure}
+The gap addressed by this dissertation is how to translate these insights into a \textbf{project-level process that connects monitoring, decision-making, and control for proposed changes}. In particular, the process needs to specify what triggers action, when an agent-assisted experiment can inform a decision, who can authorize or escalate a response, and how the effects of that response are checked.
 
-The research gap is an AI-native project management framework designed for software engineering. A contemporary literature review from \cite{huzooree_socioorganizational_2026} supports this argument. AWS AI-DLC is a software engineering white paper that lacks the broader managerial and organizational perspective a project management framework needs. A complete framework should view AI4SE as a socio-technical system, building managerial thinking upon technical characteristics. It should cover important domains of project management and align them on a coherent theoretical foundation. The literature review from \cite{anghel_generative_2026} states that existing project management research on this topic remains fragmented, calling for a synthesized framework to support the Information Technology (IT) industry.
-
+The proposed framework, \textbf{VASTO}, draws on five foundations: Value, Adaptability, Sustainability, Talent, and Ownership.\footnote{VASTO White Paper v0.4, \href{https://vasto-framework.garyjia87.chatgpt.site/chapters/rationale.html}{Framework Rationale: From Foundations to Management Design}.} This dissertation focuses on its adaptive change control loop. The loop connects project signals to value priorities and constraints, assigns decisions to accountable people, and uses the evidence from experiments and outcomes to guide subsequent action. The contribution examined here is the integration of these elements into a process that teams can apply to a change decision.
 
 \section{Scope and Objectives}
 
+The aim of this dissertation is to design and formatively evaluate an AI-native framework for project monitoring, control, and decision-making in software engineering projects, using change management as the focal application. The unit of study is a \textbf{change decision episode}. It begins when a monitoring signal or proposed change calls for a response and covers initial assessment, evidence gathering, authorization, action, and follow-up.
 
+The study focuses on decisions made by software project teams and the people who govern changes that cross team or project boundaries. It considers engineering practices such as isolated workspaces and automated tests where they enable safe experimentation or supply evidence for a decision. The evaluation focuses on practitioners' assessments of the framework's clarity, usefulness, and feasibility.
 
+The dissertation has three objectives:
+
+\begin{enumerate}
+    \item \textbf{Identify design requirements} for monitoring signals, decision evidence, and human authority when AI agents can rapidly produce candidate changes.
+    \item \textbf{Develop VASTO's adaptive change control loop} to connect those requirements to accountable decisions, proportionate controls, and follow-up.
+    \item \textbf{Formatively evaluate and refine the loop} using a questionnaire and semi-structured interviews with practitioners to assess its clarity, perceived usefulness, and feasibility for managing changes in software engineering projects.
+\end{enumerate}
 
 \section{Research Questions}
 
+The main research question is:
 
+\begin{quote}
+\textbf{How can an AI-native framework support project monitoring, control, and decision-making when managing changes in software engineering projects?}
+\end{quote}
 
-\ section {Organization of the Dissertation}
+Three questions guide the study:
 
-Chapter~\ref{ch:literature-review} reviews prior work on software project management and the use of AI in software engineering. Chapter~\ref{ch:methodology} explains the design science approach and how evidence is collected and analyzed. Chapter~\ref{ch:findings} presents the empirical findings and discusses their implications for the design. Chapter~\ref{ch:framework-evaluation} presents VASTO and its evaluation and refinement. Chapter~\ref{ch:conclusion} answers the research questions and discusses the study's contribution and limitations.
+\begin{enumerate}
+    \item \textbf{Requirements.} What information, coordination, and authorization needs arise when AI agents can rapidly produce and test candidate software changes?
+    \item \textbf{Design.} How can VASTO connect monitoring signals, evidence from bounded experiments, and accountable human decisions to follow-up control?
+    \item \textbf{Evaluation.} How do practitioners assess the clarity, usefulness, and feasibility of VASTO for managing changes in software engineering projects, and what refinements do they identify?
+\end{enumerate}
 
+\section{Organization of the Dissertation}
 
+Chapter~\ref{ch:literature-review} reviews prior research relevant to the study. Chapter~\ref{ch:methodology} presents the research design and explains how evidence is collected and analyzed. Chapter~\ref{ch:findings} presents the findings that inform the framework's design. Chapter~\ref{ch:framework-evaluation} describes VASTO and its adaptive change control loop and reports the formative evaluation based on the questionnaire and semi-structured interviews, along with the resulting refinements. Chapter~\ref{ch:conclusion} answers the research questions and discusses the contribution, limitations, and directions for further research.
