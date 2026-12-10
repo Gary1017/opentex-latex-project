@@ -8,419 +8,152 @@
 
 \nocite{*}
 
-\section{Literature review overview and introduction}
+This chapter reviews how software project teams assess proposed changes, decide how to respond, and check the effects of their decisions. It focuses on the \emph{change decision episode} defined in Chapter~\ref{ch:introduction}, from the first monitoring signal or change proposal to follow-up. The sociotechnical perspective developed in Section~\ref{sec:lr2_3} guides the review of how technical capabilities, work practices, and decision authority interact during the episode. AI for software engineering (AI4SE) can produce candidate changes and technical evidence, while AI used in project-management work (management AI) can help teams gather and interpret project information \citep{db5,anghel_generative_2026}. The review examines how that evidence informs permission to run a bounded experiment, authorization to adopt a change, and subsequent verification, stakeholder validation, and outcome monitoring.
 
-\label{sec:lr1}
+This thematic literature review \citep{snyder2019} draws on sources published from 1970 to October 2026. Appraisal considered study design, setting, comparators, outcomes, and limitations. Professional guidance and industry accounts provided context for interpreting research findings. Appendices~\ref{app:lr-source-distribution} and~\ref{app:lr-records} describe the corpus and supporting records.
 
-\subsection{Change management process and AI4SE challenges}
+The review moves from established controls to the conditions under which a team authorizes an experiment, decides how to respond, and evaluates the results. The closing synthesis draws design requirements for VASTO's adaptive change control loop.
 
-\label{sec:lr1_1}
-
-PMBOK’s sixth-edition integrated change-control model connects requests, decisions, execution, monitoring and updates across scope, schedule, cost and resources \citep[Figure 4-13]{pmbok6errata}.
-
-SWEBOK’s configuration-management guidance covers software change-request recording, dependency analysis, delegated authority, implementation, verification and version tracking \citep[pp. 8-9–8-12]{swebok2026}.
-
-Figure~\ref{fig:lr1} combines these foundations. The objective is effective, efficient change management, assessed through decision quality, verified outcomes and total effort.
-
-\begin{figure}[!htbp]
-
-\centering
-
-\includegraphics[width=\linewidth,height=0.58\textheight,keepaspectratio]{assets/literature-review/project-change-process.png}
-
-\caption{Project change process synthesis: PMBOK backbone and SWEBOK software practices \citep{pmbok6errata,swebok2026}.}
-
-\label{fig:lr1}
-
-\end{figure}
-
-\textbf{AI roles and research problem.} \textbf{AI4SE} applies AI to requirements, design, coding, testing and maintenance, from assistants to proactive agents \citep{db5}. \textbf{AI for project-management work (management AI)} supports monitoring, control and decisions. These are functional uses: the same technology can serve both. The inquiry combines project management and management AI to address AI4SE opportunities and challenges. \textbf{AI-native} means designing management arrangements from first principles around project objectives, software-work characteristics, AI capabilities and human responsibilities.
-
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.66\textwidth}@{}}
-\caption{AI4SE and AI-assisted management challenges}\label{tab:lr1}\\
-\toprule
-Process step & Challenges \\
-\midrule
-\endfirsthead
-\toprule
-Process step & Challenges \\
-\midrule
-\endhead
-\textbf{1. Recognise and record requests} & \textbullet{} Output-driven requirements can precede clear rationale, risking unrecorded changes \citep{db96}.\par\smallskip \textbullet{} Misinterpreted conversations produced false updates and missed actions in simulated project dialogue, distorting assessment inputs \citep{db34}. \\
-\midrule
-\textbf{2. Assess impacts and alternatives} & \textbullet{} Industrial requirements-impact recall was 85.7\%, leaving omissions that could invalidate assessment \citep{db99}.\par\smallskip \textbullet{} Roadmaps warn that human-driven decomposition can constrain alternatives and overload assessment \citep{hassan2026_ai_native}. \\
-\midrule
-\textbf{3. Authorise and communicate decisions} & \textbullet{} Divergent human and AI priorities require reconciliation; contradictory consistency reporting weakens decision confidence \citep{db100}.\par\smallskip \textbullet{} Roadmaps flag blurred responsibility, making ownership of AI-influenced decisions uncertain \citep{db5}. \\
-\midrule
-\textbf{4. Implement approved changes} & \textbullet{} Incomplete documentation and weak supervision threaten implementation correctness \citep{db92}.\par\smallskip \textbullet{} Early-2025 AI increased task time by 19\% in a 16-developer experiment, undermining assumed savings \citep{becker2025_productivity}. \\
-\midrule
-\textbf{5. Verify results} & \textbullet{} AI judges align unevenly with human scores across tasks, making uniform acceptance unreliable \citep{db79}.\par\smallskip \textbullet{} Vulnerability benchmarks can reward superficial cues, overstating security assurance \citep{db84}. \\
-\midrule
-\textbf{6. Update records and monitor consequences} & \textbullet{} AI-generated decisions may lose provenance, weakening traceability and subsequent change review \citep{db5}.\par\smallskip \textbullet{} Action-classification accuracy leaves record quality unverified; unchecked summaries could mislead subsequent monitoring \citep{db34}. \\
-\midrule
-\end{longtable}
-
-Context-specific errors, delays and roadmap risks motivate investigating rework, decision delays and unjustified approval.
-
-\subsection{Evidence base and organisation of the review}
-
-\label{sec:lr1_2}
-
-The inspected corpus comprises \textbf{65 scholarly reports and twelve contextual sources} (1970–October 2026). Thirteen professional references support definitions and guidance. Table~\ref{tab:lr2} identifies research fields; Appendix~\ref{app:lr-source-distribution} reports venues and source roles.
-
-Themes 1 and 2 examine project management and AI respectively; Theme 3 connects them through human–AI coordination. Section~\ref{sec:lr5} develops the framework implications (Table~\ref{tab:lr2}; Figure~\ref{fig:lr2}).
-
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.32\textwidth}@{}}
-\caption{Three review themes and their contributing research fields}\label{tab:lr2}\\
-\toprule
-Theme & Principal research fields & Review question and contribution \\
-\midrule
-\endfirsthead
-\toprule
-Theme & Principal research fields & Review question and contribution \\
-\midrule
-\endhead
-1 Software engineering project management & Software engineering; project management; organisational behaviour and management & Question 1: practices, frameworks and theories for managing AI4SE opportunities and challenges. \\
-\midrule
-2 AI capabilities limitations and readiness & Software engineering; project management; organisational behaviour and management & Question 2: AI support for management work, its limits and readiness conditions. \\
-\midrule
-3 Human–AI coordination for project management & Human factors and human–computer interaction; organisational behaviour and management & Question 3: coordination mechanisms connecting AI and project management; integrated in Section~\ref{sec:lr5}. \\
-\midrule
-\end{longtable}
-
-\begin{figure}[htbp]
-
-\centering
-
-\includegraphics[width=\linewidth,height=0.58\textheight,keepaspectratio]{assets/literature-review/figure-1-overview.png}
-
-\caption{Project management and AI connect through human–AI coordination to inform responses to AI4SE opportunities and challenges.}
-
-\label{fig:lr2}
-
-\end{figure}
-
-\subsection{Literature review methodology}
-
-\label{sec:lr1_3}
-
-This \textbf{thematic integrative review} compares heterogeneous findings and concepts \citep{snyder2019}. PMBOK grounds project change control; SWEBOK supplies software practices \citep{pmbok6errata,swebok2026}. Requirements-focused results do not establish effectiveness for all project changes.
-
-Three review questions guide synthesis, separately from the dissertation questions:
-
-\begin{itemize}
-\raggedright
-
-\item \textbf{Review question 1:} How do software-project management practices, frameworks and organisational theories inform responses to AI4SE opportunities and challenges?
-
-\item \textbf{Review question 2:} How can AI support project-management work, and how do limitations, risks and organisational and stakeholder readiness affect its use?
-
-\item \textbf{Review question 3:} How can human–AI coordination connect AI capabilities with project-management mechanisms in a framework, and what strengths, limitations and gaps inform its design?
-
-\end{itemize}
-
-\textbf{Search and appraisal.} OpenAlex discovery, Crossref metadata, citation leads and publisher or institutional retrieval supported selection by question relevance and inspectable English full text. Foundations and readiness studies had no lower year limit; recent organisational research focused on the preceding three years. Appraisal considered design, setting, sample, comparator, outcomes, limitations, version and independence. Conceptual arguments and contextual materials had distinct evidential roles. Broad discovery and citation assessment remain incomplete; comprehensive coverage is not claimed.
-
-\textbf{Synthesis and AI assistance.} Deductive and inductive coding linked source memos and matrices to the three themes and review questions \citep{fereday_muircochrane2006}. Codex assisted discovery, appraisal, coding, drafting and editorial review. Recorded AI-assisted checks used archived full texts, page evidence, source versions, shared-study comparisons and qualitative sensitivity checks excluding preprints, technical proxies and manufacturing analogies. Researcher verification of selection, central interpretations and consequential counterevidence remains pending. It requires checking original sources, reconsidering exclusions and documenting corrections before submission. AI reviews do not replace that verification. Appendix~\ref{app:lr-records} identifies the supporting records.
-
-\section{Theme 1 Software engineering project management}
-
+\section{Monitoring and change control in software projects}
 \label{sec:lr2}
 
-Theme 1 examines the management foundations for responding to AI4SE. It traces development approaches and technical enablers, then compares change frameworks and empirical evidence. Organisational theories explain information needs, coordination and decision authority.
+A change decision episode may start with a stakeholder request, a departure from the project plan, or a problem detected during development. The response depends on what the team can establish about the change and who has authority to act. This section compares practices for identifying and assessing changes, reviews evidence on how practitioners handle them, and examines how information and authority shape the decision.
 
-\subsection{Historical evolution and technical enablers}
-
+\subsection{Monitoring and inspection}
 \label{sec:lr2_1}
 
-Royce (1970) recommended iterative feedback, preliminary design, pilots, documentation, testing and customer review rather than one-pass waterfall. Agile favours collaboration, working software and change responsiveness \citep{db59}. Beck’s (1999) Extreme Programming combines customer priorities, technical estimates, iterations, tests and refactoring; Scrum structures inspection, adaptation and backlog priorities \citep{schwaber_sutherland2020}. XP and Scrum belong within Agile.
+The \emph{Guide to the Software Engineering Body of Knowledge} (SWEBOK) connects project monitoring to action by comparing actual progress, effort, cost, resource use, and technical results with plans and revisiting risks as work proceeds \citep[pp.~9-11 to 9-13]{swebok2026}. A deviation can prompt investigation, corrective action, or a change request. In Scrum, the Sprint Review gives the Scrum Team and stakeholders a recurring opportunity to inspect the Sprint outcome, review progress toward the Product Goal, and adjust the Product Backlog as circumstances change. An Increment that meets the Definition of Done can be delivered before the review \citep{schwaber_sutherland2020}. The two approaches enable different comparisons. Planned commitments provide a reference for judging deviations, while stakeholder reviews can reveal that circumstances or priorities have changed.
 
-Version control (SVN and Git) and CI/CD support Agile and DevOps through parallel work and frequent feedback \citep{svn_history,progit2014,shahin2017}. Continuous delivery maintains release readiness; continuous deployment deploys automatically. For management, this means coordinating integration and release decisions. Microservices permit separate deployment but retain dependencies requiring cross-team coordination \citep{lewis2014}.
+Continuous integration and delivery provide feedback between reviews through frequent integration, automated builds and tests, and release preparation \citep{shahin2017}. A failed test can identify a regression to investigate. Its significance for the project depends on which requirement it affects, whether other teams or releases depend on it, and how it relates to current commitments. Similarly, a growing queue of candidates awaiting review can prompt the team to check reviewer availability and unresolved dependencies. These signals indicate where to investigate and what objectives or constraints to consider when assessing a specific change.
 
-Cloud computing supplies elastic, on-demand infrastructure \citep{nist_cloud2011}. Amazon Bedrock and Microsoft Foundry extend this through Model-as-a-Service (MaaS): hosted inference through APIs, supported by retrieval augmentation and tool orchestration \citep{aws_bedrock,ms_foundry}. Provisioning shifts towards providers; teams retain model choice, cost and data responsibilities.
-
-\subsection{Management frameworks mechanisms and empirical evidence}
-
+\subsection{Assessment, authorization, and follow-up}
 \label{sec:lr2_2}
 
-PMBOK shifted from the Sixth Edition’s processes to the Seventh’s principles, outcomes and tailoring without discarding process guidance \citep{pmi_faq2021}. Its Eighth Edition combines six principles, seven domains and 40 adaptable processes \citep{pmi8_overview2025,pmi8_launch2025}. SWEBOK V4.0a integrates Agile/DevOps, architecture, operations and security while retaining impact analysis, branching, merging and verification \citep{swebok2026}. Both retain accountability.
+The Sixth Edition of the \emph{PMBOK Guide} provides a process model in which monitoring can generate a change request. Integrated change control decides how to respond, and approved requests are passed to the relevant implementation and control processes. Plan and change-log updates record the consequences of the decision \citep[Figs.~4-10 and 4-13]{pmbok6errata}. SWEBOK gives software-specific detail on recording requests, assessing configuration items and dependencies, assigning approval authority according to the consequences of the change, and tracing approved work to implemented versions \citep[pp.~8-9 to 8-12]{swebok2026}. Figure~\ref{fig:lr1} combines the two guides as a conventional reference process. Its approval step authorizes implementation of the proposed change. Section~\ref{sec:lr3_2} considers the earlier decision about permission to experiment when the team needs further evidence.
 
-Scrum assigns product-value accountability to the Product Owner, team effectiveness to the Scrum Master and delivery to Developers. Its 2020 revision replaces the Development Team with one self-managing team \citep{schwaber_sutherland2020,scrum_revisions}. SWEBOK’s DevOps emphasis links development and operations \citep{swebok2026}. Tailoring need not eliminate project managers.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.58\textheight,keepaspectratio]{assets/literature-review/project-change-process.png}
+\caption{Project change control synthesized from the Sixth Edition of the \emph{PMBOK Guide} and SWEBOK V4.0a \citep{pmbok6errata,swebok2026}.}
+\label{fig:lr1}
+\end{figure}
 
-Management studies complement assigned responsibilities by examining practice and experience. Reviews identify gaps in requirements-change roles and verification; maturity models diagnose practice without testing outcomes \citep{db91,db98}. Early Agile evidence was XP-heavy; later surveys associate capability and participation with perceived success without isolating methods \citep{db59,db61,db13}. Madampe, Hoda, and Grundy (2023a, 2023b) add practitioner accounts of timing, workload and consultation, although shared Survey Beta limits independent corroboration. Together, they identify practice gaps and perceived benefits; roles’ contribution to effective judgement remains unresolved. Atkinson’s (1999) criteria broaden evaluation to project objectives and stakeholder benefits.
+Evidence can be gathered before an adoption decision. \citet{hayesmunson2012} illustrates this in practitioner guidance by testing a low-risk candidate on a small scale and using the result to decide whether to adopt, revise, or abandon it. Following implementation, technical verification checks that the approved change meets its specified requirements, and stakeholder validation checks that it addresses the intended need \citep{swebok2026,pmbok6errata}. Follow-up monitoring asks whether the expected benefit materializes in use. \citet{db62} supports this broader judgment by including stakeholder benefits alongside cost, schedule, and quality in project-success assessments.
 
-\subsection{Organisational theories of responses to AI4SE challenges}
-
+\subsection{Sociotechnical design, information, and authority}
 \label{sec:lr2_3}
 
-Assigned roles leave open how teams understand changing evidence. Organisational information processing theory (OIPT) relates uncertainty and interdependence to organisational capacity. Galbraith (1974) considers reducing information needs through slack or self-contained tasks as well as expanding capacity through systems or lateral relations. Tushman and Nadler (1978) emphasise fit and coordination costs. Daft and Lengel (1986) distinguish missing facts (uncertainty) from conflicting interpretations (equivocality). More data need not resolve interpretive disagreement. Katz and Tushman’s (1979) R\&D findings qualify the account by showing task-dependent communication relationships. Information arrangements therefore require comparison by function.
+Sociotechnical systems theory treats the design of technology and the organization of work as interdependent. \citet[pp.~786--789]{cherns1976principles} argues for specifying essential constraints and leaving discretion over methods, addressing departures from expected conditions close to their source, and directing information to those who need it to act. Applied to an agent-assisted change episode, these principles connect the choice of technical safeguards to how the team assigns responsibility for gathering and reviewing evidence.
 
-Information advantage also differs from decision rights. Aghion and Tirole (1997) distinguish formal authority from real influence within a model of human initiative and control. Its effort incentives cannot be attributed to AI. The distinction directs attention to whose framing and evidence shape judgement. In AI4SE, reviewer overload, reliance on automation \citep{db22}, or human configurators could influence that relationship; these are proposed mechanisms, not demonstrated authority transfers. Information demands, decision rights and influence remain distinct.
+\citet{huzooree_socioorganizational_2026} applies a sociotechnical perspective to generative AI in project management and proposes a framework linking organizational governance, project processes, and team practices. In a change decision episode, organizational policy can set conditions for data use and delegation, project procedures can assign authority for experimentation and adoption, and team members can produce and scrutinize the evidence for those decisions. This framing connects the design of AI-assisted work to the conditions under which practitioners assess and respond to proposed changes.
 
-\begin{figure}[htbp]
+\citet{db91} find that requirements-change processes address impact assessment, stakeholder negotiation, acceptance, and implementation, while practices vary across organizational settings. \citet{db94,db93} document how timing, workload, and stakeholder involvement affect responses to requirements changes. Their studies distinguish the decision to introduce or accept a request from the later decision to implement it and report practitioner suggestions to use early proofs of concept. The two papers share Survey Beta, so their findings provide complementary analyses of partly overlapping practitioner accounts. The evidence chiefly concerns requirements changes and informs which conditions to examine in other changes.
 
-\centering
+Organizational information processing theory (OIPT) relates uncertainty and interdependence to the capacity available to process information and coordinate a response \citep{galbraith1974,tushman_nadler1978}. \citet{daft_lengel1986} distinguish uncertainty about relevant facts from equivocality, where people interpret a situation differently. For example, a dependency check can resolve uncertainty about which teams will be affected, while disagreement about whether the benefit justifies a delay calls for discussion among those teams.
 
-\includegraphics[width=\linewidth,height=0.58\textheight,keepaspectratio]{assets/literature-review/figure-2-management.png}
+\citet{aghion1997} distinguish formal authority, the right to decide, from real authority, the effective control over decisions. This distinction helps identify both who can authorize a change and whose interpretation of the evidence affects that decision. Together, the reviewed practices establish a basis for assessing AI-supported change decisions. A proposal needs evidence tied to project objectives, a decision by someone with authority over the affected commitments, and follow-up that checks the outcome.
 
-\caption{Historical approaches, change mechanisms and organisational theories inform context-dependent responses to AI4SE challenges.}
-
-\label{fig:lr3}
-
-\end{figure}
-
-\section{Theme 2 AI capabilities limitations and readiness for project change management}
-
+\section{AI-assisted assessment and bounded experimentation}
 \label{sec:lr3}
 
-Building on Theme 1, Theme 2 examines AI support for project change management. It reviews management AI contributions alongside relevant AI4SE task evidence. Reliability, new risks and organisational and stakeholder readiness shape their use.
+AI can help a team identify affected requirements and develop a candidate change. This section examines what assessment can establish, when further evidence warrants an experiment, and how the team can generate and check that evidence within its authorized scope.
 
-\subsection{AI contributions across the change management process}
-
+\subsection{Assessing proposed changes}
 \label{sec:lr3_1}
 
-Adoption evidence indicates that AI is now used across the software lifecycle. In the 2025 Stack Overflow survey, 84\% of respondents were using or planned to use AI tools and 50.6\% of professional developers used them daily, although only 33\% trusted their output \citep{stackoverflow2025}; the 2025 DORA report similarly found that 90\% of technology professionals used AI at work \citep{dora2025}. Stage-specific studies cover code production, where a controlled experiment reported 55.8\% faster task completion with an AI pair programmer \citep{peng2023copilot}; code review, including an LLM-based reviewer deployed to tens of thousands of Google developers \citep{vijayvergiya2024autocommenter,li2022codereviewer}; testing, where 75\% of Meta's generated test cases built correctly and 25\% increased coverage \citep{db81}; and maintenance, benchmarked on 2,294 real GitHub issues that the best initial model resolved in 1.96\% of cases \citep{jimenez2024swebench}. Breadth of use does not establish reliability or project-level benefit; the following subsections examine those limits.
+AI can help turn a monitoring signal or an informal request into a proposal for assessment. \citet{db34} used an agent to extract actions from team conversations and prepare task records and progress summaries. Their evaluation used 160 simulated dialogue turns, including exchanges in which the meaning of a request depended on previous turns. Errors in identifying intended actions show why teams need to confirm the source and status of a proposed change before treating an AI-generated record as an agreed request.
 
-Table~\ref{tab:lr3} maps contributions across the change stages.
+Once a proposal is recorded, AI can help identify what it might affect. In a satellite requirements dataset, \citet{db99} reported that adding domain knowledge increased average recall of affected requirements from 85.7\% to 95.8\%. The share of requirements flagged for review rose from 3.0\% to 3.4\%. This measures the size of the review set, with analyst time left unmeasured. The results support using AI to shortlist potentially affected requirements for review. Assessing the project's exposure also requires checking for missed dependencies and considering the effects on schedule, cost, and other teams.
 
-DevNous converts dialogue into task cards and progress summaries \citep{db34}. 160 simulated turns tested action classification; completeness and baseline monitoring remain untested.
-
-AI support addresses different informational problems. Etezadi et al. (2026) improved average affected-requirement detection from 85.7\% to 95.8\% using domain knowledge in satellite tests; analyst time savings were unmeasured. Prioritisation adds interpretation: AI ranked communication first while experts prioritised human resources \citep{db100}. AI responses scored higher for logic and creativity; managers scored higher for contextual judgement \citep{db52}. OIPT’s uncertainty/equivocality distinction helps compare evidence acquisition with judging its significance (Section~\ref{sec:lr2_3}). These tasks tested neither the theory nor enacted approval; ranking differences alone do not establish equivocality.
-
-Implementation-time findings vary across settings. Kong et al.’s (2025) two-participant comparison reports approximately 24–31\% shorter time across four systems; modelling preparation was not separately itemised. Paradis et al.’s (2024) randomised Google trial favoured AI before adjustment; the adjusted 21\% reduction was imprecise and not significant at 5\%. By contrast, Becker et al.’s (2025) randomised study found 19\% longer completion time on familiar repositories. Different tasks, tools and time accounting prevent identifying causes of this variation or inferring general schedule benefits.
-
-Verification addresses another question: Kong et al. (2025) connect traceability, tests and selected-property checks; Meta’s filtered test recommendations reached production through engineer review \citep{db81}.
-
-Alternative-generation benefits differ by criterion and working arrangement. At Procter \& Gamble, AI improved individuals’ proposal quality; its additional average-quality gain for pairs was not statistically significant \citep{cybernetic-nber-april2025}. Human–AI ideas received higher pooled quality but lower novelty ratings than crowd ideas \citep{boussioux-etal-2024}. Sun, Li, Foo, Zhou, and Lu (2025) report creativity gains, while usefulness gains were significant only without controls. Different baselines and measures qualify creativity claims; proposal ratings do not establish realised value. Vendor descriptions lack independent effectiveness evidence \citep{claude2026,cursor2026,openai2026,codebuddy2026}.
-
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.32\textwidth}@{}}
-\caption{AI contributions and evidence boundaries across project change management}\label{tab:lr3}\\
-\toprule
-Process stage & Studied contribution & Boundary for project use \\
-\midrule
-\endfirsthead
-\toprule
-Process stage & Studied contribution & Boundary for project use \\
-\midrule
-\endhead
-Recognise and record & Dialogue to task cards — Doropoulos et al. (2026) & Simulated intent detection; request completeness untested. \\
-\midrule
-Assess impacts and alternatives & Requirements retrieval — Etezadi et al. (2026) & Omissions remain; cost and schedule impacts untested. \\
-\midrule
-Authorise and communicate & Rankings and managerial responses — Aljohani et al. (2025); Kögel et al. (2026) & Conflicting ranking statistics; enacted approval and communication untested. \\
-\midrule
-Implement approved changes & Requirements modification and coding-task proxy — Kong et al. (2025); Paradis et al. (2024) & Local task time; project costs and approved-change outcomes unmeasured. \\
-\midrule
-Verify results & Tests and selected properties — Alshahwan et al. (2024); Kong et al. (2025) & Coverage and model checks; stakeholder acceptance unestablished. \\
-\midrule
-Update records and monitor & Task updates and summaries — Doropoulos et al. (2026) & Administrative actions; baseline surveillance untested. \\
-\midrule
-\end{longtable}
-
-\subsection{Reliability limits and risks introduced by AI integration}
-
+\subsection{Deciding whether to authorize an experiment}
 \label{sec:lr3_2}
 
-Experimental tasks expose uneven reliability: across 758 consultants, AI improved product-development responses but reduced accuracy on a business-analysis task; convincing explanations could still be wrong \citep{jagged2026}. A Meta test exercised more code but lacked an assertion: an explicit check, often written using \textbf{assert}, that results match expectations. This illustrates the test-oracle problem: how to judge whether behaviour is correct \citep{db81,db8}. Some vulnerability benchmarks reward superficial patterns, so high scores need not establish reliable checking \citep{db84}.
+An authorized decision-maker can act directly when the assessment provides sufficient evidence. If a trial could resolve an uncertainty that matters to the decision, the team can consider a bounded experiment. The sociotechnical perspective in Section~\ref{sec:lr2_3} connects technical limits with responsibility for authorizing and reviewing the trial. Readiness depends in part on available data, expertise, and resources \citep{johnk2021}, and the NIST AI Risk Management Framework connects the intended use of AI with oversight and responsibility \citep{nist_ai_rmf2023}. Before the experiment begins, the team can specify its question, environment, permitted data and actions, stopping condition, and reviewer.
 
-DevNous can formalise unapproved intent as record changes \citep{db34}. Tool permission does not confer project authority. Deliu and Moldovan (2026) distinguish AI integration from critical judgement; Kalluri (2026) identifies governance concerns without establishing effectiveness. Simulation and hiring studies identify risks of misplaced confidence and increased documentation work \citep{leonardi-leavell-2026,van-den-broek-levina-2026}. Reif and Cummings (2026) theorise that replacing colleague assistance can weaken shared knowledge; short-term gains leave this unresolved.
+In the search example from Chapter~\ref{ch:introduction}, the team may authorize an isolated and reversible test within its delegated scope. A trial that would exceed those limits, for example by changing another team's shared component or using sensitive data outside the agreed scope, requires escalation before that work begins. If the team discovers the dependency during an authorized trial, it can pause or narrow the work and seek approval for a wider scope. This applies the consequence-based allocation of authority in software change control to the decision about whether an experiment may proceed \citep[pp.~8-9 to 8-11]{swebok2026}.
 
-Industry reports identify capacity pressures. Anthropic (2026b) reports over 30,000 merged code changes daily in September 2026 and replaced its Git-based monorepo infrastructure with Scion. GitHub reports nearly fourfold annual growth in pull-request merges and 3.26 billion platform-wide Actions workflow runs in September \citep{celenza2026_agent_scale}. These reports motivate integration, verification and release-capacity assessment; they do not establish universal requirements-change frequency or project effectiveness.
-
-\subsection{Organisational and stakeholder readiness assessment}
-
+\subsection{Generating and checking experimental evidence}
 \label{sec:lr3_3}
 
-Readiness frameworks organise conditions: CIPHER emphasises scoping, verification and stakeholder governance; Huzooree connects institutional, project and individual conditions \citep{db63,db60}. These complementary frameworks guide assessment without establishing effectiveness.
+Once a trial is authorized, the evidence it produces should address the question agreed at the outset. The RIGHT model for continuous experimentation links experiment plans and software instrumentation to decisions about the product roadmap. It was developed from prior work and refined using findings from two startup cases \citep{fagerholm2017right}. Its setting is continuous experimentation with customers. For an isolated software prototype, the transferable principle is to specify the measure or observation that would inform the next decision before building the candidate.
 
-Readiness studies contribute complementary evidence. Jöhnk, Weißert, and Wyrtki (2021) derive 18 factors from 25 expert interviews, covering strategy, resources, knowledge, culture and data. Russo’s (2024) software-professional surveys associate workflow compatibility with intended use. Factor identification and acceptance associations thus inform what to assess, without validating predictions of successful generative-AI adoption.
+\citet{db92} illustrate what technical evidence can look like. Their workflow uses traceability between requirements, code, and tests to locate changes and check selected properties. A comparison involving two participants and four systems reported shorter implementation times with AI assistance, with some preparation included in familiarization. Its small comparison provides limited evidence about the total work a project would need to adopt the change.
 
-Assessment should distinguish staff, manager and client trust and expectations, alongside AI literacy, domain knowledge and verification skills. Wix (2026) announces a unified frontend, backend and mobile engineering guild, wider ownership and training while retaining specialists. This illustrates proposed role redesign; functional-team performance benefits remain untested.
+Test results also need interpretation. In the Meta evaluation by \citet{db81}, 75\% of generated test cases built, 57\% passed reliably, and 25\% increased coverage. These measures answer different questions about the suitability of the tests. A passing test supports a feasibility judgment when its assertions check the behavior that matters to the proposal. A change intended to improve a stakeholder outcome also needs evidence relevant to that outcome.
 
-NIST’s voluntary Govern, Map, Measure and Manage functions specify accountable roles, stakeholder engagement, oversight and legal-risk assessment \citep{nist_ai_rmf2023}. EU requirements vary by use, risk and jurisdiction and include AI-literacy obligations \citep{ec_ai_act}. OIPT (Section~\ref{sec:lr2_3}) guides matching information, skills and review capacity to uncertainty; acceptance and lawful use remain additional conditions.
+Evidence on implementation time reinforces the need to measure the work locally. \citet{db4} reported a shorter time estimate with AI assistance for a controlled task at Google, with considerable uncertainty around the adjusted estimate. \citet{becker2025_productivity} studied 16 experienced developers completing 246 tasks in familiar repositories. Task completion took 19\% longer when AI tools were available. The studies concern different tools, tasks, and work settings. An assessment of a project's likely effort should include the time spent preparing context, reviewing outputs, and correcting errors alongside implementation time.
 
-\begin{figure}[htbp]
+Individual task time also leaves open how much work the team can review. In a longitudinal study of one software company, pull-request volume grew to 3.1 times its early-2025 baseline, and the number of developers acting as reviewers grew to 1.5 times its baseline. Pull-request volume relative to the reviewer pool therefore roughly doubled \citep[Sec.~IV-C]{he2026aireview}. This descriptive ratio indicates potential pressure on code-review capacity. At project level, a team assessing a candidate also needs time to examine the trade-offs and consult people responsible for affected commitments.
 
-\centering
-
-\includegraphics[width=\linewidth,height=0.58\textheight,keepaspectratio]{assets/literature-review/figure-3-ai.png}
-
-\caption{Capabilities, limitations and readiness across the change process. Stage mapping interprets bounded studies; it does not validate an end-to-end framework.}
-
-\label{fig:lr4}
-
-\end{figure}
-
-\section{Theme 3 Human–AI coordination for project management}
-
+\section{Adoption, accountability, and follow-up}
 \label{sec:lr4}
 
-Theme 3 connects Theme 1’s management foundations with Theme 2’s AI capabilities through human–computer interaction (HCI). Distributed Cognition provides the main lens, supported by DiCoT analysis. Coordination models clarify work allocation, review and conditions for collaborative value.
+This section examines how teams use assessment evidence to decide how to respond to a proposed change, record the decision, and check its effects if implemented.
 
-\subsection{Human–computer interaction foundations for coordination}
-
+\subsection{Adoption decisions and escalation}
 \label{sec:lr4_1}
 
-Understanding assistance requires examining how colleagues use its results. Distributed Cognition examines functional systems in which cognitive work spans people, artefacts and time \citep{db119,db118}. For AI4SE artefacts and management AI summaries, this lens asks how others interpret them. This perspective shifts comparison from isolated output quality to the organisation of shared reasoning.
+The change-control practices in Section~\ref{sec:lr2_2} assign approval to a person or group with responsibility for the affected commitments. That decision-maker weighs the assessment evidence, including experiment results where a trial was warranted, against the expected benefit and implications for cost, schedule, risk, or other teams. Possible responses include adoption, revision, further assessment, deferral, and rejection. If the proposed change exceeds the team's authority, escalation identifies the unresolved trade-off and the person or group with authority to decide it \citep{pmbok6errata,swebok2026}.
 
-Representations can change the work of interpretation. Cockpit markers convert numerical recall into visual comparison and preserve earlier calculations \citep{db120}. Change records might similarly support later judgement when they preserve assumptions and source versions, but the aviation example does not demonstrate software-project benefits. DiCoT supports examining artefacts, information flows and work settings \citep{db122}. Following Halverson’s (2002) account, analysis concerns representations and how evidence is transformed and used. Additional handoffs can also increase coordination work \citep{db119}.
+The AI-Driven Development Lifecycle (AI-DLC) specifies repeated human validation of AI-generated plans and work products, with persistent records that retain context across stages. Its operations example has developers approve deployment configurations, review proposed mitigations, and monitor whether incidents are resolved \citep[pp.~4, 6]{raja2025aidlc}. \citet{jorgensen_ma_2026} propose a related separation in enterprise workflows. An agent makes a proposal within delegated limits, validation and policy checks determine whether it can proceed, and human approval is invoked where the process or risk requires it. Execution records and subsequent observations support verification and recovery. Both approaches illustrate how authorization can be tied to the action that follows and to a check on its effects.
 
-Classical automation research treats oversight as a system problem: automating routine work can erode skill needed for rare interventions, while support can vary across information acquisition, analysis, decision selection and action implementation \citep{db20,db22}. Later delegation models add goals, constraints and feedback and distinguish system-initiated from human-selected allocation \citep{db25,db28}. Greater automation can improve routine performance yet weaken awareness and recovery during failures, an out-of-the-loop cost \citep{db27}. Human–AI guidelines add clear expectations and opportunities to inspect and correct outputs \citep{amershi2019}.
-
-The perspectives therefore address connected questions. OIPT concerns organisational capacity for information demands \citep{galbraith1974,tushman_nadler1978}; Distributed Cognition examines how people and artefacts support interpretation. Formal and real authority distinguish decision rights from practical influence (Section~\ref{sec:lr2_3}), while PMBOK specifies accountable dispositions and follow-through \citep{pmbok6errata}. This analytical integration distinguishes evidence availability, shared understanding and authority; it is not a tested combined theory.
-
-\begin{figure}[htbp]
-
-\centering
-
-\includegraphics[width=\linewidth,height=0.58\textheight,keepaspectratio]{assets/literature-review/figure-4-theory.png}
-
-\caption{Distributed Cognition explains coordinated work; DiCoT supports analysis; delegation and interaction models inform design. Organisational capacity and legitimate authority remain distinct.}
-
-\label{fig:lr5}
-
-\end{figure}
-
-\subsection{Human–AI coordination paradigms and their conditions}
-
+\subsection{Accountability and shared evidence}
 \label{sec:lr4_2}
 
-Decision structures shape what can influence judgement. Shrestha, Ben-Menahem, and von Krogh (2019) conceptually distinguish delegation, AI-first or human-first sequencing, and aggregation. Filtering may affect which alternatives reach authorised people, making influence analytically distinct from approval rights. Reasoning roles range from rule-based action to joint exploration \citep{db97}, while managers’ capacity to question assumptions remains a separate concern \citep{deliu_moldovan2026}. These conceptual accounts locate possible influence; they do not demonstrate AI control over project decisions.
+An accountable decision also depends on what the people involved can see and question. Distributed cognition examines how reasoning is coordinated across people and the representations they use \citep{db118,db119}. In three mature software teams using Extreme Programming, shared story cards and boards helped team members see work in progress, understand who was working on it, and coordinate their next actions \citep{db123}. This illustrates why an AI-generated summary needs to be usable by colleagues who did not take part in generating it. Linking the recommendation to source evidence and assumptions lets reviewers examine how the conclusion was reached.
 
-Individual assistance can also change collective access to reasoning. In three mature XP teams, story cards held task detail, shared walls showed workload, and moving cards signalled ownership and invited discussion \citep{db123}. In Sidji, Smith, and Rogerson’s (2024) qualitative cooperative-game study, AI suggestions supported clue generation, but explanations were unavailable to teammates who had to interpret the clues. Distributed Cognition connects these observations through access to the process behind a contribution. The settings are not controlled alternatives: together they suggest that usefulness to an immediate user and intelligibility to colleagues require separate attention.
+An agent that selects or summarizes evidence can influence which options receive attention. The distinction between formal and real authority in Section~\ref{sec:lr2_3} draws attention to who approves the change and how the evidence reaches them. \citet{anghel_generative_2026} propose, as a research direction, an orchestrator that tracks project state across specialist agents, records interactions in a shared knowledge layer, and supports oversight by a human project manager. In sociotechnical terms, the value of a shared record depends on how people use it in the decision process. For a particular change, the record can show who reviewed the evidence, what options they considered, who made the decision, and why, including any conditions attached to it.
 
-Outcome evidence raises further explanatory questions. Across 106 experiments, human–AI combinations exceeded humans alone on average but fell below the stronger standalone performer \citep{db90}. This pooled result does not identify missing context or coordination effort as causes. In an experiment with 81 student teams, complete-information AI giving correct advice improved decision accuracy over human-only teams; partial-information AI showed no significant gain. Advice accuracy and team composition also differed, so the comparison does not isolate information completeness \citep{zercher2025}. OIPT and Distributed Cognition direct attention to information demands and shared interpretation, while these results leave their causal contribution unresolved.
+\subsection{Verification, validation, and outcome monitoring}
+\label{sec:lr4_3}
 
-Immediate accuracy also omits later capability. Raisch and Krakowski (2021) argue that allocation can change opportunities to practise skills. A manufacturing simulation illustrates the timing trade-off: training withdraws workers and machines from current production but can enable more configurations later \citep{db32}. This does not establish software-team skill retention. Human-centred accounts add workload, skills and well-being \citep{ec2021,db33}. Together, the literature distinguishes immediate outcomes from coordination demands and capability over time, qualifying claims that additional AI participation necessarily creates collective value.
+Follow-up checks whether the approved change was implemented as intended, meets the stakeholder need, and delivers its anticipated benefit. For the search example, technical verification checks that the implemented change meets agreed accuracy and response-time criteria. Stakeholder validation asks intended users whether the change addresses the difficulties they encounter with complex searches \citep[p.~12-16]{swebok2026}. After release, the team can compare abandonment rates with the pre-change baseline and continue to monitor response time. Benefits such as a sustained reduction in abandonment can be assessed only after a period of use \citep{db62}.
 
-\begin{figure}[htbp]
+In a case study at Microsoft, \citet{fabijan2017experimentation} describe controlled experiments that track both the outcomes a change is meant to improve and measures of conditions the team wants to protect. This approach supports attribution where a controlled comparison is feasible. Routine monitoring can still identify departures from the expected outcome, although other changes may also explain an observed improvement or decline. Linking the decision record to the expected outcome, its measure, and who will review it gives the team a basis for deciding whether to retain, revise, or reverse the change.
 
-\centering
-
-\includegraphics[width=\linewidth,height=0.58\textheight,keepaspectratio]{assets/literature-review/figure-5-governance-taxonomy.png}
-
-\caption{Conceptual scenarios adapted from Deliu and Moldovan (2026).}
-
-\label{fig:lr6}
-
-\end{figure}
-
-\begin{figure}[htbp]
-
-\centering
-
-\includegraphics[width=\linewidth,height=0.58\textheight,keepaspectratio]{assets/literature-review/figure-5-mechanisms.png}
-
-\caption{Decision sequence, shared artefacts and unequal access to AI assistance.}
-
-\label{fig:lr7}
-
-\end{figure}
-
-\begin{figure}[htbp]
-
-\centering
-
-\includegraphics[width=\linewidth,height=0.58\textheight,keepaspectratio]{assets/literature-review/figure-6-manufacturing.png}
-
-\caption{Task outcomes, information conditions and capability over time \citep{ec2021,db33}.}
-
-\label{fig:lr8}
-
-\end{figure}
-
-\section{Integrated synthesis research gap and preliminary framework}
-
+\section{Synthesis, research gap, and chapter summary}
 \label{sec:lr5}
 
-\subsection{Answers to the three literature review questions}
+The preceding sections trace a change decision episode from its initiating signal to the review of its effects. This section compares what prior work contributes at each decision, identifies where the connections between decisions need to be specified, and relates those requirements to the dissertation's research questions.
 
+\subsection{Synthesis and design requirements}
 \label{sec:lr5_1}
 
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.32\textwidth}@{}}
-\caption{Theme-level answers to the literature review questions}\label{tab:lr4}\\
-\toprule
-Review question and theme & Main answer & Main qualification \\
-\midrule
-\endfirsthead
-\toprule
-Review question and theme & Main answer & Main qualification \\
-\midrule
-\endhead
-1 Project-management foundations & Tailor change control, software practices and information capacity to project conditions. & Existing guidance does not establish AI-specific effectiveness. \\
-\midrule
-2 AI capabilities and readiness & Use AI for bounded information, analysis and verification tasks when readiness permits. & Task gains do not establish project benefits or approval quality. \\
-\midrule
-3 Human–AI coordination & Connect evidence, shared interpretation and review with authorised action and feedback. & Collaborative benefits depend on context, effort and retained expertise. \\
-\midrule
-\end{longtable}
+The closest approaches already connect authorization to action and follow-up. AI-DLC does so across software development and operations, and J{\o}rgensen and Ma illustrate comparable controls for enterprise workflows \citep{raja2025aidlc,jorgensen_ma_2026}. The project-level question is how those controls relate to a team's authority over affected commitments and to the value expected from the change. Table~\ref{tab:lr4} compares what the reviewed work contributes at four points in the episode and identifies the design requirements that follow.
 
-\textbf{Review question 1.} Theme 1 supports tailoring change control to AI4SE conditions. Agile and DevOps enable feedback, while PMBOK and SWEBOK retain accountability, impact assessment and verification \citep{shahin2017,pmi8_overview2025,swebok2026}. OIPT distinguishes acquiring information from interpreting its meaning; authority theory distinguishes decision rights from influence \citep{daft_lengel1986,aghion1997}. These distinctions explain why process roles and technical speed address only parts of project judgement. They support contextual comparison without establishing AI-specific effectiveness.
-
-\textbf{Review question 2.} Theme 2 separates evidence acquisition, interpretation and execution. Management AI supports records and assessment; AI4SE studies concern implementation and verification \citep{db34,db99,db92,db81}. Their different outcomes cannot establish one general management benefit. Feasible use also depends on data, verification skills, workflow fit, stakeholder trust and lawful use \citep{johnk2021,db2,ec_ai_act}. Capability and readiness therefore require joint assessment.
-
-\textbf{Review question 3.} Theme 3 shows why individual assistance and collective understanding require separate examination. Distributed Cognition connects shared artefacts with access to reasoning; delegation models locate work and review \citep{db118,db22}. Read with PMBOK, these perspectives distinguish interpretable evidence, practical influence and authorised action. Mixed performance findings and conceptual accounts of changing skill practice extend assessment beyond immediate accuracy \citep{db90,db101}. This synthesis supports connecting evidence, challenge and follow-through, while leaving the effectiveness of particular arrangements open.
-
-\begin{figure}[htbp]
-
+\begin{table}[htbp]
 \centering
+\caption{Literature-derived requirements for a software-project change decision episode}
+\label{tab:lr4}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}YY@{}}
+\toprule
+Decision & What prior work contributes & Design requirement \\
+\midrule
+Act on a signal &
+SWEBOK relates observations to project plans and risks. Scrum brings stakeholders into the review of progress and priorities \citep{swebok2026,schwaber_sutherland2020}. &
+Specify when a signal warrants assessment, confirm its source, and identify the objectives, constraints, or commitments it affects. \\
+\addlinespace
+Decide whether to experiment &
+Early prototypes can inform a later decision, and continuous experimentation links a defined question and measures to product decisions \citep{hayesmunson2012,fagerholm2017right}. &
+Use existing evidence when sufficient. If a trial is warranted, specify who may authorize it, its scope, and how the result will be reviewed. Escalate before work exceeds delegated limits. \\
+\addlinespace
+Decide on the change &
+PMBOK specifies how change requests are approved. AI-DLC specifies human approval at lifecycle decisions, and enterprise agent governance separates proposal, validation, authorization, and execution \citep{pmbok6errata,raja2025aidlc,jorgensen_ma_2026}. &
+Name the accountable decision-maker. Record the response and how evidence, expected value, constraints, and dependencies informed it. \\
+\addlinespace
+Review the effects &
+Configuration control verifies implementation. Controlled software experiments can track desired outcomes and conditions the team wants to protect \citep{swebok2026,fabijan2017experimentation}. &
+Assign owners for verification, stakeholder validation, and benefit monitoring. Use observed effects to decide whether to retain, revise, or reverse the change. \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
-\includegraphics[width=\linewidth,height=0.58\textheight,keepaspectratio]{assets/literature-review/figure-8-synthesis-connections.png}
-
-\caption{Three theme-level answers provide the basis for the contextual gap and preliminary framework.}
-
-\label{fig:lr9}
-
-\end{figure}
-
-\subsection{Contextual gap and connection to the dissertation research questions}
-
+\subsection{Research gap}
 \label{sec:lr5_2}
 
-The three LRQ answers support a common conclusion: AI-native monitoring, control and decision-making require connections between engineering evidence, collective judgement and accountable project action. Theme 1 provides adaptable change control and decision authority; Theme 2 identifies AI capabilities whose use depends on reliability and readiness; Theme 3 explains how shared context and review support coordination. AI task performance alone cannot establish management value. Evaluation must consider decision quality, the effort needed to verify and coordinate outputs, and the expertise people retain \citep{db101,db90}.
+The gap concerns how a software project connects these mechanisms within one change decision episode. A team must determine when a signal warrants assessment, whether further evidence calls for a bounded experiment, and who can decide on a response given the expected value, constraints, and consequences for project commitments. Where a team runs an experiment, the authorization to gather evidence and the decision about acting on that evidence are distinct. After implementation, verification, stakeholder validation, and benefit monitoring inform subsequent action. VASTO's adaptive change control loop addresses the integration of these decisions.
 
-The research gap concerns how these components should be connected as project conditions change. The reviewed literature leaves insufficiently specified how uncertainty, dependencies and evidence quality should shape AI participation, human review and escalation. OIPT directs attention to organisational information and review capacity; Distributed Cognition traces how people and tools preserve or lose context \citep{galbraith1974,db118}. PMBOK provides the accountable change-control process within which these relationships operate \citep{pmbok6errata}. The framework must specify how AI4SE outputs and management AI recommendations enter shared assessment, how authorised people decide, and how decisions lead to implementation, verification and updated commitments. The opportunity is contextual integration and empirical refinement of these relationships into usable framework guidance.
-
-Three dissertation questions address this gap through synthesis, investigation and formative evaluation:
-
-\textbf{RQ1 — Synthesis.} Which constructs, relationships and design requirements can be integrated from the three review themes, and which consequential relationships remain insufficiently specified or evidenced?
-
-\textbf{RQ2 — Targeted investigation.} How do change conditions shape the configuration and revision of human–AI assessment as it moves towards an authorised decision and updated project commitments?
-
-\textbf{RQ3 — Framework refinement and evaluation.} How should the synthesis and empirical findings refine the framework, and how do independent practitioner walkthroughs assess its coherence, bounded coverage, applicability and usability?
-
-\begin{figure}[htbp]
-
-\centering
-
-\includegraphics[width=\linewidth,height=0.58\textheight,keepaspectratio]{assets/literature-review/figure-7-gap-mindmap.png}
-
-\caption{Findings across the three themes motivate framework synthesis, contextual investigation and formative evaluation.}
-
-\label{fig:lr10}
-
-\end{figure}
-
-\subsection{A preliminary framework for project change management}
-
+\subsection{Chapter summary}
 \label{sec:lr5_3}
 
-Figure~\ref{fig:lr11} distinguishes established foundations, adaptations requiring refinement and relationships to investigate. \textbf{RQ1} integrates PMBOK change control and SWEBOK software practices, including impact analysis, authorised decisions, implementation and verification \citep{pmbok6errata,swebok2026}. OIPT explains information capacity; Distributed Cognition explains context continuity, supported by DiCoT analysis; authority and delegation models clarify human decision rights, work and review \citep{aghion1997,db122,galbraith1974,db118,db22}.
-
-\textbf{Components to refine.} RQ1 develops an initial specification of management AI roles, shared assessment, review, escalation and change records. AI4SE supplies engineering artefacts; management AI supports interpretation alongside other project evidence. A shared record connects source and model versions, criteria, assumptions, uncertainty and review with authorised decisions, responsible owners and subsequent verification. RQ2 findings and RQ3 evaluation will inform their refinement.
-
-\begin{figure}[htbp]
-
-\centering
-
-\includegraphics[width=\linewidth,height=0.58\textheight,keepaspectratio]{assets/literature-review/figure-7-synthesis.png}
-
-\caption{RQ1 synthesises foundations and initial adaptations; RQ2 investigates contextual relationships; RQ3 evaluates and refines the framework.}
-
-\label{fig:lr11}
-
-\end{figure}
-
-\textbf{New directions to explore through RQ2.} The inquiry examines whether and how uncertainty, dependencies, readiness and emerging evidence prompt changes in AI participation, review or escalation. Comparisons include unchanged arrangements and rejected or deferred changes. The focus is how these conditions shape assessment and accountable follow-through.
-
-\textbf{RQ3 refines and evaluates the whole framework.} Independent practitioner walkthroughs examine coherence, bounded coverage, applicability and usability, including traceability and record-maintenance effort. Evaluation may lead to retaining, revising or removing proposed relationships and record fields. The intended contribution is a management framework informed by empirical inquiry and formative scenario evaluation.
+The review identifies requirements for assessing a monitoring signal, authorizing a bounded experiment where warranted, deciding on a response, and using observed effects to guide subsequent action. These requirements inform the Requirements and Design questions in Chapter~\ref{ch:introduction}. Chapter~\ref{ch:methodology} explains the research design. Chapter~\ref{ch:framework-evaluation} reports practitioners' assessments of VASTO's clarity, perceived usefulness, and feasibility through a questionnaire and semi-structured interviews, together with the resulting refinements.
