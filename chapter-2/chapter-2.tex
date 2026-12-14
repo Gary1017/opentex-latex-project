@@ -12,7 +12,7 @@ This chapter follows the \emph{change decision episode} defined in Chapter~\ref{
 
 This thematic literature review \citep{snyder2019} draws on sources published from 1970 to October 2026. Appraisal considered study design, setting, comparators, outcomes, and limitations. Professional guidance and industry accounts provided context for interpreting research findings. Appendices~\ref{app:lr-source-distribution} and~\ref{app:lr-records} describe the corpus and supporting records.
 
-The chapter first examines who can act on a change and when. It then examines what verification, validation, and benefits evaluation can establish before and after adoption. A review of information processing, sociotechnical design, and value stream management builds the theoretical foundation of VASTO. The final section identifies the research gap and derives design requirements for VASTO's adaptive change control loop.
+The chapter first examines who can act on a change and when. It then examines what verification, validation, and benefits evaluation can establish before and after adoption. Information processing, sociotechnical design, and value stream management provide the theoretical basis for the review. The final section identifies the research gap and derives design requirements for AI-assisted change control.
 
 \section{From a monitoring signal to an authorized response}
 \label{sec:lr2}
@@ -69,7 +69,7 @@ With a \emph{human out of the loop}, the delegated action runs without live huma
 
 The practical question is whether the proposed oversight can keep pace with the resulting changes, be reviewable afterward, and help with execution. In exploratory interviews with 17 developers, \citet[Sec.~4.1.3]{dhanorkar2026oversight} found that participants rarely watched agents in real time and often examined the outputs afterward. An activity log helps with later inspection. Timely intervention requires a signal, an available reviewer, and a way to stop the action. Where a consequence can occur before someone can respond, an enforceable limit or prior approval can provide control at the point of action.
 
-This distinction supports VASTO's separation of experiment and adoption. The experiment authorization defines what the agent may do, who can intervene, and which actions require escalation. The adoption decision uses the resulting evidence to determine whether the project should commit to the change. The next section examines what verification and validation can establish before that commitment.
+Authorizing an experiment defines what the agent may do, who can intervene, and which actions require escalation. The adoption decision uses the resulting evidence to determine whether the project should commit to the change. The next section examines what verification and validation can establish before that commitment.
 
 \section {Verification, Validation, and Follow-up Evaluation}
 \label{sec:lr3}
@@ -109,77 +109,60 @@ AI can help update project records and review results after release. Atlassian r
 
 However, AI summaries can repeat outdated information. Datadog observed this. An AI-generated incident report overstated the affected areas because it neglected the newly arrived evidence \citep{le2024datadogpostmortems}. An AI-generated comparison report cannot be fully trusted because agents might implicitly change the baseline. Teams should preserve earlier baselines to check whether AI agents distort them \citep{fabijan2017experimentation}. The authorized decision-maker reviews should audit the evidence before approving.
 
-\section{Theoretical perspectives on AI-assisted change control}
+\section{Evidence, authority, and value in AI-assisted change control}
 \label{sec:lr4}
 
-Recent research on generative AI revisits how organizations process information, distribute authority, and turn improvements in individual work into benefits for users. These developments help explain the progression from monitoring and assessment to authorization and evaluation in Sections~\ref{sec:lr2} and~\ref{sec:lr3}.
+The preceding sections trace a proposed change from the initial signal to follow-up (Sections~\ref{sec:lr2} and~\ref{sec:lr3}). Information processing explains how teams gather and interpret evidence about the change. Sociotechnical design explains how agent permissions, work practices, and decision authority shape the response. Value stream management connects these decisions to the problem users need solved and to the benefits observed after release.
 
-\subsection{Information processing in change assessment}
+\subsection{Information processing and evidence for change decisions}
 \label{sec:lr2_3}
 
-Organizational Information Processing Theory (OIPT) provides the main explanation for the change decision episode defined in Chapter~\ref{ch:introduction}. It frames change control as a question of whether the project has enough capacity to gather and interpret evidence and coordinate a response. Organizations can respond through information systems and direct cross-team communication \citep{galbraith1974,tushman_nadler1978}. \citet{obel2026cognitivelayer} identifies AI as an additional source of capacity to gather, compare, and synthesize information. Agents help teams by summarizing impediments and identifying affected dependencies (Sections~\ref{sec:lr2_1} and~\ref{sec:lr2_2}). This connection helps explain how evidence moves from an initial monitoring signal through assessment and authorization to follow-up.
+A monitoring signal tells a team where to look. To assess a change, the team needs enough information to understand the issue, identify what it affects, and coordinate a response. Organizational Information Processing Theory (OIPT) explains how organizations can meet these demands through information systems and direct communication across teams \citep{galbraith1974,tushman_nadler1978}. \citet{obel2026cognitivelayer} identifies AI as an additional source of capacity to gather, compare, and synthesize information. Agents can summarize impediments and identify affected dependencies (Sections~\ref{sec:lr2_1} and~\ref{sec:lr2_2}), giving the team evidence to use in authorization and revisit during follow-up.
 
 Distributed cognition shows how people, tools, and artifacts share the work of interpreting evidence \citep{db118,db119}.  It complements OIPT explanation by showing how capacity is put to work through interactions among people, AI tools, and shared context. Greater uncertainty about change and greater interdependence across teams increase the demands for information and coordination capacity. \citet{zhao2026distributedcognition} apply generative AI to mitigate this challenge. It identifies information loss and distortion when people interpret given instructions. AI helps build a shared context to align engineers' and stakeholders' expectations. (Sections~\ref{sec:lr3_verification} and~\ref{sec:lr3_validation}).Discussion helps clarify when Agents detect rooms for misunderstanding \citep{daft_lengel1986}. Recording what was tested and what benefit stakeholders expect gives the approver a basis for deciding and the project a reference for reviewing outcomes after release (Section~\ref{sec:lr3_benefits}).
 
-\subsection{Sociotechnical design of authorization and oversight}
+\subsection{Sociotechnical design of decision authority and oversight}
 \label{sec:lr4_sociotechnical}
 
-Sociotechnical systems theory treats technology and the way people organize their work as interdependent. Accordingly, tools, workflows, and responsibilities should be designed together. \citet[p.~786]{cherns1976principles} recommends defining what the work must achieve and which rules are essential, while letting teams choose how to work within those limits. In a systematic review, \citet{huzooree_socioorganizational_2026} applies this principle to generative AI in project management, where adoption depends on alignment between organizational governance, project processes, and team practices. \citet{leon2026sociotechnicalguardrails} specifies how this alignment can work through technical limits that enforce policy, monitoring of AI outputs, and a process for escalating exceptions. In a quasi-experiment across 20 teams at one firm, audit records became more complete, rising from 53\% to 96\%, while tasks took 12\% longer to complete. The study illustrates how control design affects both auditability and the time needed to carry out the work.
+Turning evidence into an authorized response depends on what the agent is permitted to do, who reviews the evidence, and who can act on it. Sociotechnical systems theory calls for \emph{joint optimization}, the design of technology and work practices together so the work system performs well as a whole \citep{baxter_sommerville2011,pasmore2019sociotechnical}. A tool can meet its technical requirements and still provide limited support if its outputs reach reviewers too late or reach people without the authority to act. The same technology can support different arrangements of responsibilities and discretion \citep{pasmore2019sociotechnical}. \citet[p.~786]{cherns1976principles} recommends specifying what the work must achieve and which constraints are essential, while leaving teams discretion over how to work within those limits.
 
-One technical application is to give a coding agent an isolated environment where it can implement and test a candidate within the approved scope. OpenAI reports giving its agents access to application logs, metrics, and traces in sandboxes so they could reproduce problems and check fixes \citep{lopopolo_harness_2026}. Such an environment can support technical verification by making the tested version, test conditions, and results available for review (Section~\ref{sec:lr3_verification}).
+\citet{becker_hoyer2024} show how a mismatch between tool design and decision routines can arise. In a 27-month study at one hospital, the designers of an AI tool assumed that an intensive care physician would decide whether to discharge a patient at a daily meeting. In practice, several professionals contributed to the decision through discussions and handoffs throughout the day, and the physicians reported that the tool provided limited support. The case illustrates why a formal approval point offers only a partial view of how a decision is made. In project management, \citet{huzooree_socioorganizational_2026} similarly argues that generative AI adoption depends on how governance, project processes, and team practices fit together.
 
-The corresponding change in project governance is to specify who may authorize the trial, which actions require escalation, and who can approve adoption (Section~\ref{sec:lr3_2}). Monitoring needs to show which candidates are waiting for review, which checks have failed, and where a designated reviewer needs to intervene (Section~\ref{sec:lr2_1}). An agent's choice of what to summarize can influence the approver's judgment, so the approver needs access to the underlying test results and stakeholder feedback before deciding (Section~\ref{sec:lr3_validation}) \citep{aghion1997}. After release, the project compares actual outcomes with the agreed targets and uses any shortfall to decide whether to adjust the change (Section~\ref{sec:lr3_benefits}).
+\citet{leon2026sociotechnicalguardrails} tested a design that translated organizational policy into technical constraints, checked AI outputs, and sent flagged outputs to designated human reviewers. In a quasi-experiment involving 20 teams at one firm, the share of deliverables with a complete audit trail rose from 53\% to 96\%. Tasks took 12\% longer, mainly because reviewing flagged outputs and completing approvals took time. The case shows how a technical check can improve the record of a decision while also creating work for the people responsible for reviewing it.
 
-\subsection{Value stream management and benefits realization}
+For AI-assisted change control, the design therefore needs to connect what the agent can do, how evidence reaches reviewers, and who can make each decision. In the search example, the agent can test a candidate against a simulated dependency within the approved trial. The workflow should make test results and failed checks visible and route requests outside the trial scope to the person authorized to decide (Sections~\ref{sec:lr2_1} and~\ref{sec:lr3_2}). The approver needs access to the underlying test results and stakeholder feedback because the agent's choice of what to summarize can shape the judgment about adoption \citep{aghion1997} (Section~\ref{sec:lr3_validation}). After release, the project compares actual outcomes with the agreed targets and uses any shortfall to decide whether to adjust the change (Section~\ref{sec:lr3_benefits}).
+
+\subsection{Value stream management from user need to realized benefits}
 \label{sec:lr4_value}
 
-Value stream management examines how work and information move from an idea to its delivery and use \citep{davis2024valuestream,ali2016valuestream}. In the 2025 DORA survey, the association between AI adoption and reported organizational performance was stronger where respondents reported more mature value stream mapping practices \citep[pp.~74--78]{dora2025}. An industrial study by \citet{steghofer2026organisational} offers a possible explanation. Product owners at one software firm reported saving time when AI tools were integrated into their workflow, while team handoffs and customer feedback continued to constrain how quickly requirements could be agreed. The survey identifies a broader association, and the case illustrates one way a gain in individual work can be absorbed by delays elsewhere.
+Value stream management follows a proposed change from the user problem that prompted it to the results observed in use. Faster management decisions help teams test a solution sooner and learn whether it addresses that problem \citep{poppendieck2003lean,fagerholm2017right}. This study assesses value by examining what the software helps end users accomplish, what benefits the change delivers to affected stakeholders, and how those benefits contribute to the organization's strategic objectives \citep{oruthotaarachchi2025softwarevalue,laursen2016value,serra_kunc2015benefits}. Value stream management grew out of Toyota's practice of coordinating material and information flows around demand \citep{womack_jones1996lean,rother_shook2003learning,hines1998valuestream}. In software development, the stream also includes how requirements, decisions, and feedback move between users and teams \citep{poppendieck2003lean,ali2016valuestream}.
 
-This distinction connects the review queues in Section~\ref{sec:lr2_1} to follow-up in Section~\ref{sec:lr3_benefits}. Flow measures show where delivery is delayed. Benefits emerge when the delivered change improves work or outcomes in use \citep{laursen2016value}. For the search change, follow-up compares abandonment with the pre-release rate and checks whether response time and support demand remain within agreed limits.
+In the 2025 DORA survey, AI adoption had a clearer positive association with reported organizational performance where value stream mapping was more mature. The survey leaves the causal role of mapping open \citep[pp.~77--78]{dora2025}. At one software firm, product owners reported saving time with integrated AI tools, while handoffs and customer feedback still slowed agreement on requirements \citep{steghofer2026organisational}. A 2026 working paper estimated smaller gains from AI coding tools for releases than for commits. Its separate marketplace analysis found that new releases outpaced measures of early use \citep{demirer2026shipping}. AWS's \emph{AI-Driven Development Lifecycle} (AI-DLC) illustrates how teams can keep intent visible across development stages. Teams review requirements and acceptance criteria proposed by AI, then carry them forward into design, tests, and deployment \citep[pp.~4--5]{raja2025aidlc}. The method traces intent through delivery. Whether the software solves the user's problem requires evidence from use.
 
-\section{Synthesis, research gap, and chapter summary}
+As AI lowers the effort of some implementation tasks \citep{cui2026codingproductivity}, value stream management becomes more important. It keeps the choice of what to build tied to the user problem and asks whether the delivered change improves the outcome. A team can build a more accurate search feature faster, yet abandonment may stay unchanged if users leave because results take too long. Managing the whole stream connects the diagnosis of abandonment and the choice of change to a post-release check of abandonment and response time (Sections~\ref{sec:lr2_1}, \ref{sec:lr2_2}, and~\ref{sec:lr3_benefits}).
+
+\section{Synthesis and implications of the literature review}
 \label{sec:lr5}
 
-The process literature locates decisions and assigns authority. The studies on assessment, verification, and validation show what evidence is available at those decisions and where it needs corroboration. The theoretical perspectives explain why the evidence must reach the people who can interpret it, coordinate dependencies, and judge expected value. This section brings those findings together at four points in a change decision episode.
-
-\subsection{Synthesis and design requirements}
+\subsection{Theoretical foundation for AI-assisted change control}
 \label{sec:lr5_1}
 
-The closest approaches connect authorization to action and follow-up. AI-DLC does so across software development and operations, and J{\o}rgensen and Ma illustrate comparable controls for enterprise workflows \citep{raja2025aidlc,jorgensen_ma_2026}. At project level, these controls need to connect an agent's permitted actions with the team's authority over affected commitments and the evidence required for each decision. Table~\ref{tab:lr4} sets out the resulting design requirements.
+Monitoring, decision-making, and control are interdependent throughout the \emph{change decision episode} defined in Chapter~\ref{ch:introduction}. Section~\ref{sec:lr2} shows how teams investigate a signal, assess the proposed change, and determine who can authorize a response. Permission to experiment allows a team to gather evidence for a separate decision on adoption. As Section~\ref{sec:lr3} shows, the evidence needed depends on the question at hand. Verification checks whether the candidate meets technical requirements, validation examines whether it addresses user needs, and follow-up evaluation assesses whether the expected benefits materialize in use.
 
-\begin{table}[htbp]
-\centering
-\caption{Literature-derived requirements for a software-project change decision episode}
-\label{tab:lr4}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}YY@{}}
-\toprule
-Decision & What prior work contributes & Design requirement \\
-\midrule
-Act on a signal &
-Project monitoring and Scrum inspection provide ways to recognize changes in performance and priorities. AI can surface signals and suggest impacts \citep{swebok2026,schwaber_sutherland2020,db99}. &
-Confirm the signal's source and identify the objective, constraint, or commitment that warrants assessment. \\
-\addlinespace
-Decide whether to experiment &
-Continuous experimentation connects an explicit question and measures to a decision. Bounded delegation restricts what an agent may do \citep{fagerholm2017right,jorgensen_ma_2026}. &
-If a trial is warranted, specify who may authorize its scope, what evidence it should produce, and when work must stop or escalate. \\
-\addlinespace
-Decide on the change &
-PMBOK provides a route for approval. AI-DLC illustrates human review of plans and work products at lifecycle decisions \citep{pmbok6errata,raja2025aidlc}. &
-Identify the accountable decision-maker and record how the response reflects the evidence, expected value, and commitments of affected teams. \\
-\addlinespace
-Review the effects &
-Configuration control traces an approved change to implementation. Continuous experimentation can track intended outcomes and conditions to protect \citep{swebok2026,fabijan2017experimentation}. &
-Assign owners and criteria for technical verification, stakeholder validation, and benefits evaluation. Use observed effects to decide whether to retain, revise, or reverse the change. \\
-\bottomrule
-\end{tabularx}
-\end{table}
+Section~\ref{sec:lr4} provides the theoretical basis for connecting these activities. Organizational information processing theory explains how teams gather and interpret evidence to reduce uncertainty. Sociotechnical systems theory calls for the joint design of agent permissions, review practices, and human decision authority. Value stream management gives these decisions a common purpose by linking the problem users need to solve to the benefits stakeholders expect and the strategic objectives those benefits serve.
 
 \subsection{Research gap}
 \label{sec:lr5_2}
 
-The reviewed work explains parts of the change decision episode. Impact analysis and test studies evaluate particular evidence sources. Experimentation research explains how to test assumptions and measure outcomes. Governance models describe how to bound actions and allocate authority. The integration question is how a software project links these mechanisms in a single episode when evidence may come from an agent and the consequences may span multiple teams. In particular, the literature reviewed provides limited guidance on linking the evidence required for a bounded trial and for adoption to the people entitled to make those decisions, then checking whether the authorized change delivered its expected value within agreed constraints.
+AI agents can produce and test candidate changes faster than teams can review them, resolve dependencies, or assess their value. Much of the research on generative AI in project management examines individual tasks or stages \citep{anghel_generative_2026}. The studies reviewed in this chapter offer limited guidance on how to integrate monitoring, decision-making, and control into a project-level process for managing a proposed change. In particular, teams need to know when a signal warrants an experiment, who can authorize or escalate the response, and how evidence from follow-up should inform the next decision.
 
-\subsection{Chapter summary}
+\subsection{Design requirements}
 \label{sec:lr5_3}
 
-The review identifies requirements for acting on a monitoring signal, authorizing a bounded experiment where warranted, deciding on a response, and following up on its effects. These requirements inform the Requirements and Design questions in Chapter~\ref{ch:introduction} and the development of VASTO's adaptive change control loop. Chapter~\ref{ch:methodology} explains the research design, and Chapter~\ref{ch:framework-evaluation} reports practitioners' assessments of the framework's clarity, usefulness, and feasibility.
+Applying value stream management to AI-native projects means using the intended user outcome to decide what work to delegate, which changes to adopt, and how to judge their effects. Before asking an agent to propose a change, specify the user problem, the expected stakeholder benefit, and the organizational objective it supports.
+
+\begin{enumerate}
+    \item \textbf{Monitoring.} Track progress towards the user outcome alongside the volume of agent-generated work awaiting review. Record waiting times and missing evidence for each candidate. When submissions exceed review capacity, prioritize checks that could change the assessment of user benefit. In the search example from Chapter~\ref{ch:introduction}, prioritize evidence about why users abandon searches before asking an agent to improve accuracy further.
+    \item \textbf{Decision-making.} Define what the agent may test independently and who can authorize adoption. An agent may compare accuracy and response time using a simulated dependency but must seek approval before modifying another team's component. The authorized decision-maker should use test results and user feedback to judge whether users find what they need more reliably and whether the gain justifies slower responses and coordination costs.
+    \item \textbf{Control.} Enforce the approved scope through the agent's tool permissions. Link the approved change to the released version and preserve the original baseline. The benefit owner should verify AI-generated summaries against usage data and compare outcomes with agreed targets. Reconsider the search change if abandonment remains above target or response time exceeds the agreed limit, even when accuracy improves.
+\end{enumerate}
